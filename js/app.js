@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const navButtons = document.querySelectorAll('#nav-links button[data-target]');
+    const navButtons = document.querySelectorAll('#nav-links a, .nav-tools a');
     const navToggle = document.getElementById('nav-toggle');
     const navLinks = document.getElementById('nav-links');
     const sections = document.querySelectorAll('.module-section');
@@ -15,11 +15,9 @@ document.addEventListener('DOMContentLoaded', () => {
         '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
     })[char]);
 
-    let svgMapInstance = null;
-    let isLeafletMapInitialized = false;
-    let historyMapInitPromise = null;
+    let historyMapInitPromise;
     let isSystemLoaded = false;
-    let isLearningLoaded = false;
+    let learningReady;
 
     navToggle?.addEventListener('click', () => {
         const isOpen = navLinks.classList.toggle('open');
@@ -38,29 +36,83 @@ document.addEventListener('DOMContentLoaded', () => {
         if (event.key === 'Escape') hideModal();
     });
 
-    navButtons.forEach(button => {
-        button.addEventListener('click', event => {
-            const targetId = event.currentTarget.dataset.target;
-            navButtons.forEach(btn => btn.classList.remove('active'));
-            event.currentTarget.classList.add('active');
-            sections.forEach(section => section.classList.remove('active'));
-            const targetSection = document.getElementById(targetId);
-            targetSection?.classList.add('active');
-            targetSection?.querySelectorAll('.content-wrapper, #story-container').forEach(container => {
-                container.scrollTop = 0;
-            });
-            navLinks?.classList.remove('open');
-            navToggle?.setAttribute('aria-expanded', 'false');
-            window.scrollTo({ top: 0, behavior: 'auto' });
-            setTimeout(() => handleModuleActivation(targetId), 50);
-        });
+    const pages = {
+        home: 'home', practice: 'learning', system: 'system', phonetics: 'phonetics',
+        geography: 'modern-map', history: 'history-map', families: 'families',
+        course: 'study', lesson: 'study', scripts: 'study', script: 'study', compare: 'study',
+        objects: 'study', notebook: 'study', sources: 'study', review: 'study'
+    };
+    const menu = { lesson: 'course', review: 'course', script: 'scripts', compare: 'scripts', system: 'scripts', objects: 'home' };
+    function closeNav() {
+        navLinks.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+    }
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeNav(); });
+    document.addEventListener('click', event => {
+        if (!event.target.closest('#global-nav')) closeNav();
+        const link = event.target.closest('a[href^="#"]');
+        if (!link) return;
+        if (link.classList.contains('modal-jump-link')) {
+            event.preventDefault();
+            document.getElementById(link.hash.slice(1))?.scrollIntoView({ block: 'start' });
+        } else if (link.hash === location.hash) {
+            event.preventDefault();
+            navigate();
+        }
     });
-
-    document.querySelectorAll('[data-go-to]').forEach(button => {
-        button.addEventListener('click', () => {
-            document.querySelector(`#global-nav button[data-target="${button.dataset.goTo}"]`)?.click();
+    let routeId = 0;
+    async function navigate() {
+        const token = ++routeId;
+        const [name, ...parts] = location.hash.slice(1).split('/');
+        const page = Object.hasOwn(pages, name) ? name : 'home';
+        const section = document.getElementById(pages[page] + '-section');
+        section.querySelector(':scope > .error-panel')?.remove();
+        hideModal();
+        closeNav();
+        document.querySelector('#search-panel').close();
+        synth?.cancel();
+        navButtons.forEach(link => {
+            if (link.hash === '#' + (menu[page] || page)) link.setAttribute('aria-current', 'page');
+            else link.removeAttribute('aria-current');
         });
-    });
+        sections.forEach(panel => panel.classList.toggle('active', panel === section));
+        document.body.dataset.page = page;
+        document.getElementById('main-content').focus({ preventScroll: true });
+        window.scrollTo(0, 0);
+        try {
+            if (page === 'geography') {
+                await window.renderGeography(document.getElementById('geo-root'), parts);
+            } else if (page === 'families') {
+                await window.renderFamilies(document.getElementById('family-root'), parts);
+            } else if (page === 'history') {
+                historyMapInitPromise ||= initHistoryMap();
+                const render = await historyMapInitPromise;
+                if (!render) historyMapInitPromise = null;
+                else if (token === routeId) render(parts[0]);
+            } else if (page === 'system' && !isSystemLoaded) {
+                isSystemLoaded = true;
+                await window.loadSystemData('alphabet');
+            } else if (page === 'practice') {
+                learningReady ||= initLearningLab().catch(error => { learningReady = null; throw error; });
+                await learningReady;
+                if (token === routeId) window.showLearningRoute(parts[0]);
+            } else if (page === 'home' || pages[page] === 'study') {
+                await window.renderAtlas(page, parts);
+            }
+            if (token === routeId) document.title = (section.querySelector('h1,h2')?.textContent || navLinks.querySelector('[aria-current]')?.textContent || '學習手記') + '｜世界文字圖鑑';
+        } catch (error) {
+            console.error(error);
+            if (page === 'history') historyMapInitPromise = null;
+            if (token !== routeId) return;
+            const notice = document.createElement('div');
+            notice.className = 'error-panel';
+            notice.innerHTML = '這一頁暫時無法載入，請檢查連線。 <button class="btn">重新載入</button>';
+            notice.querySelector('button').onclick = () => location.reload();
+            section.prepend(notice);
+        }
+    }
+    history.scrollRestoration = 'manual';
+    window.addEventListener('hashchange', navigate);
 
     sysButtons.forEach(button => {
         button.addEventListener('click', event => {
@@ -70,65 +122,8 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    function handleModuleActivation(targetId) {
-        if (targetId === 'modern-map-section') {
-            initModernMap();
-        } else if (targetId === 'history-map-section') {
-            if (isLeafletMapInitialized) {
-                window.leafletMapInstance?.invalidateSize();
-            } else if (!historyMapInitPromise) {
-                historyMapInitPromise = initHistoryMap()
-                    .then(initialized => {
-                        isLeafletMapInitialized = initialized;
-                        if (initialized) window.leafletMapInstance?.invalidateSize();
-                    })
-                    .catch(error => {
-                        console.error('History map initialization error:', error);
-                        window.leafletMapInstance?.remove();
-                        window.leafletMapInstance = null;
-                        const storyContainer = document.getElementById('story-container');
-                        storyContainer.classList.add('active');
-                        storyContainer.innerHTML = '<div class="history-error"><h2>互動地圖暫時無法顯示</h2><p>請檢查網路連線後，再切換到其他頁面並返回重試。</p></div>';
-                    })
-                    .finally(() => {
-                        historyMapInitPromise = null;
-                    });
-            }
-        } else if (targetId === 'system-section' && !isSystemLoaded) {
-            window.loadSystemData?.('alphabet');
-            isSystemLoaded = true;
-        } else if (targetId === 'learning-section' && !isLearningLoaded) {
-            initLearningLab();
-            isLearningLoaded = true;
-        }
-    }
-
-    function initModernMap() {
-        if (svgMapInstance) return;
-
-        svgMapInstance = new svgMap({
-            targetElementID: 'svg-map-container',
-            colorNoData: '#e9ecef',
-            data: {
-                data: { status: { name: '資料庫狀態', format: '{0}' } },
-                applyData: 'status',
-                values: {
-                    TH: { status: '已建置專屬介紹', color: '#6ECCB0' },
-                    TW: { status: '已建置專屬介紹', color: '#6ECCB0' },
-                    FR: { status: '已建置專屬介紹', color: '#6ECCB0' }
-                }
-            }
-        });
-
-        setTimeout(() => {
-            document.querySelectorAll('.svgMap-country').forEach(element => {
-                element.style.cursor = 'pointer';
-                element.addEventListener('click', () => window.openLangDetail(element.dataset.id));
-            });
-        }, 500);
-    }
-
     window.openLangDetail = async function(targetCode) {
+        const origin = routeId;
         try {
             const response = await fetch(`data/details/${targetCode}.json`);
             if (!response.ok) throw new Error('Detail fetch failed');
@@ -169,11 +164,26 @@ document.addEventListener('DOMContentLoaded', () => {
                 contentHTML += '</div>';
             }
 
+            if (origin !== routeId) return;
+            if (data.sources?.length) {
+                contentHTML += '<h3>資料來源</h3><ul class="bibliography">' + data.sources.map(s =>
+                    `<li><a href="${escapeHTML(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(s.label)}</a></li>`
+                ).join('') + '</ul>';
+            }
             modalBody.innerHTML = contentHTML;
             modalBody.querySelectorAll('[data-speak]').forEach(card => {
+                card.setAttribute('role', 'button');
+                card.tabIndex = 0;
+                card.onkeydown = event => {
+                    if (event.key !== 'Enter' && event.key !== ' ') return;
+                    event.preventDefault();
+                    card.click();
+                };
                 card.addEventListener('click', () => window.speakText(card.dataset.speak, card.dataset.lang));
             });
             detailModal.classList.remove('modal-hidden');
+            modalBody.parentElement.scrollTop = 0;
+            closeModal.focus({ preventScroll:true });
         } catch (error) {
             console.error('Detail error:', error);
             alert('尚無此國家或語言的詳細資料。');
@@ -208,15 +218,21 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
+    let systemRequest = 0;
     window.loadSystemData = async function(systemName) {
         if (!tableContainer || !descContainer) return;
+        const request = ++systemRequest;
         const fetchUrl = `data/${systemName}.json`;
 
         try {
             const response = await fetch(fetchUrl);
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
-            renderSystemContent(await response.json());
+            const data = await response.json();
+            if (request === systemRequest) renderSystemContent(data);
         } catch (error) {
+            if (request !== systemRequest) return;
+            document.getElementById('table-sources').hidden = true;
+            descContainer.textContent = '';
             console.error('System data error:', error);
             tableContainer.innerHTML = `<div class="error-panel"><h3>資料載入失敗</h3><p>找不到 ${escapeHTML(fetchUrl)}，請檢查檔案是否完整上傳。</p></div>`;
         }
@@ -252,6 +268,11 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         tableContainer.innerHTML = `${tableHTML}</tbody></table>`;
+        const refs = document.getElementById('table-sources');
+        refs.hidden = !data.sources?.length;
+        refs.querySelector('ul').innerHTML = (data.sources || []).map(s =>
+            `<li><a href="${escapeHTML(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(s.label)}</a></li>`
+        ).join('');
         tableContainer.querySelectorAll('[data-detail]').forEach(header => {
             header.addEventListener('click', () => window.openLangDetail(header.dataset.detail));
         });
@@ -310,14 +331,19 @@ document.addEventListener('DOMContentLoaded', () => {
         let quizAnswered = false;
         let guideVisible = true;
         let glyphFitRequest = 0;
+        let speechRequest = 0;
+        let currentView = 'practice';
         const progressKey = 'worldwritesystem-learning-v2';
         const autoSpeakKey = 'worldwritesystem-auto-speak';
+        const positionKey = 'worldwritesystem-last-letter';
+        let lastLetter;
         const speechSupported = Boolean(synth && typeof window.SpeechSynthesisUtterance === 'function');
         let autoSpeakEnabled = speechSupported;
         try {
             autoSpeakEnabled = speechSupported && localStorage.getItem(autoSpeakKey) !== 'false';
+            lastLetter = JSON.parse(localStorage.getItem(positionKey));
         } catch (error) {
-            console.warn('Audio preference could not be read', error);
+            console.warn('Practice preferences could not be read', error);
         }
         let learningProgress = loadProgress();
 
@@ -351,7 +377,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 practiceResponse.json(),
                 featureResponse.json()
             ]);
-            const itemFields = practiceData.itemFormat || ['char', 'group', 'name', 'sound', 'example', 'speak'];
+            const itemFields = practiceData.itemFormat || ['char', 'group', 'name', 'sound', 'example', 'speak', 'letterSpeak', 'cue'];
             const wordFields = practiceData.wordFormat || ['native', 'translation', 'category'];
             practiceData.languages.forEach(language => {
                 language.items = language.items.map((entry, index) => {
@@ -361,7 +387,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     return {
                         ...item,
                         id: `${language.id}-${item.group || 'all'}-${index}`,
-                        note: item.note || '描摹輪廓由畫面上同一套字型直接產生，因此會與底字重合；它用來練習字形，不宣稱是官方筆順。'
+                        letterSpeak: item.letterSpeak || item.char,
+                        cue: item.cue || item.example.split(' · ').at(-1),
+                        note: item.note || '試著先描一次，再隱藏導引，憑記憶重寫。'
                     };
                 });
                 language.starterWords = (language.starterWords || []).map((entry, index) => {
@@ -373,24 +401,66 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         } catch (error) {
             console.error('Learning data error:', error);
-            document.getElementById('practice-view').innerHTML = '<div class="error-panel"><h3>互動資料載入失敗</h3><p>請確認兩個學習資料檔案已完整上傳。</p></div>';
-            return;
+            throw error;
         }
 
-        document.querySelectorAll('[data-learning-view]').forEach(tab => {
+        const expandButton = document.createElement('button');
+        expandButton.type = 'button';
+        expandButton.className = 'btn show-alphabet';
+        expandButton.textContent = '展開全部';
+        expandButton.setAttribute('aria-controls', practiceCharacterTabs.id);
+        expandButton.setAttribute('aria-expanded', 'false');
+        practiceCharacterTabs.before(expandButton);
+        expandButton.addEventListener('click', () => {
+            const expanded = practiceCharacterTabs.classList.toggle('expanded');
+            expandButton.setAttribute('aria-expanded', String(expanded));
+            expandButton.textContent = expanded ? '收合字表' : '展開全部';
+            if (!expanded) centerActiveLetter();
+        });
+
+        const viewTabs = [...document.querySelectorAll('[data-learning-view]')];
+        function showView(viewName) {
+            if (currentView !== viewName) stopSpeech();
+            currentView = viewName;
+            viewTabs.forEach(tab => {
+                const active = tab.dataset.learningView === viewName;
+                tab.classList.toggle('active', active);
+                tab.setAttribute('aria-selected', String(active));
+                tab.tabIndex = active ? 0 : -1;
+            });
+            document.querySelectorAll('.learning-view').forEach(view => {
+                const active = view.id === `${viewName}-view`;
+                view.classList.toggle('active', active);
+                view.hidden = !active;
+            });
+            if (viewName === 'practice' && currentItem) {
+                fitPracticeGlyph();
+                requestAnimationFrame(() => {
+                    sizeCanvas();
+                    centerActiveLetter();
+                });
+            }
+        }
+
+        function syncPracticeHash() {
+            const part = currentView === 'practice' ? currentLanguage.id : currentView;
+            if (location.hash.split('/')[0] === '#practice') {
+                history.replaceState(history.state, '', `#practice/${part}`);
+            }
+        }
+
+        viewTabs.forEach((tab, index) => {
             tab.addEventListener('click', () => {
-                const viewName = tab.dataset.learningView;
-                document.querySelectorAll('[data-learning-view]').forEach(item => {
-                    const isActive = item === tab;
-                    item.classList.toggle('active', isActive);
-                    item.setAttribute('aria-selected', String(isActive));
-                });
-                document.querySelectorAll('.learning-view').forEach(view => {
-                    const isActive = view.id === `${viewName}-view`;
-                    view.classList.toggle('active', isActive);
-                    view.hidden = !isActive;
-                });
-                if (viewName === 'practice') requestAnimationFrame(sizeCanvas);
+                showView(tab.dataset.learningView);
+                syncPracticeHash();
+            });
+            tab.addEventListener('keydown', event => {
+                const next = {ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: viewTabs.length - 1}[event.key];
+                if (next === undefined) return;
+                event.preventDefault();
+                const targetTab = viewTabs[(next + viewTabs.length) % viewTabs.length];
+                targetTab.focus();
+                targetTab.click();
             });
         });
 
@@ -435,8 +505,10 @@ document.addEventListener('DOMContentLoaded', () => {
         progressReset.addEventListener('click', () => {
             if (!window.confirm('要清除這台裝置上的字母、單字與測驗紀錄嗎？')) return;
             learningProgress = { letters: {}, words: {}, quiz: { correct: 0, total: 0 } };
+            try { localStorage.removeItem(positionKey); } catch { /* Browser storage is optional. */ }
             saveProgress();
             if (currentWordLanguage) renderWordCards(currentWordLanguage);
+            if (currentQuizLanguage) selectQuizLanguage(currentQuizLanguage);
         });
 
         function clearCanvas(message = '已清除筆跡，可以重新描摹。') {
@@ -446,95 +518,105 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         function sizeCanvas() {
-            const rect = practiceBoard.getBoundingClientRect();
+            const rect = practiceCanvas.getBoundingClientRect();
             if (!rect.width || !rect.height) return;
             const dpr = Math.min(window.devicePixelRatio || 1, 2);
-            practiceCanvas.width = Math.round(rect.width * dpr);
-            practiceCanvas.height = Math.round(rect.height * dpr);
-            practiceCanvas.style.width = `${rect.width}px`;
-            practiceCanvas.style.height = `${rect.height}px`;
+            const width = Math.round(rect.width * dpr);
+            const height = Math.round(rect.height * dpr);
+            if (practiceCanvas.width === width && practiceCanvas.height === height) return;
+            // Resizing a canvas clears its bitmap, even when the dimensions are unchanged.
+            const ink = document.createElement('canvas');
+            ink.width = practiceCanvas.width;
+            ink.height = practiceCanvas.height;
+            ink.getContext('2d').drawImage(practiceCanvas, 0, 0);
+            practiceCanvas.width = width;
+            practiceCanvas.height = height;
             const context = practiceCanvas.getContext('2d');
-            context.setTransform(dpr, 0, 0, dpr, 0, 0);
+            context.drawImage(ink, 0, 0, width, height);
+            context.setTransform(width / rect.width, 0, 0, height / rect.height, 0, 0);
             context.lineCap = 'round';
             context.lineJoin = 'round';
             context.lineWidth = Math.max(7, rect.width / 42);
             context.strokeStyle = '#1676a8';
         }
 
+        const inkMetrics = document.createElement('canvas').getContext('2d');
         function fitPracticeGlyph() {
             const requestId = ++glyphFitRequest;
-            const expectedGlyph = practiceGlyph.textContent;
-            const expectedLanguage = currentLanguage?.id;
-            const startingSize = currentLanguage?.id === 'vietnamese' ? 210 : 224;
-            practiceGlyph.style.fontSize = `${startingSize}px`;
-            practiceGlyph.setAttribute('x', '160');
-            practiceGlyph.setAttribute('y', '160');
-
+            const glyph = practiceGlyph.textContent;
             const align = () => {
-                if (requestId !== glyphFitRequest || practiceGlyph.textContent !== expectedGlyph || currentLanguage?.id !== expectedLanguage) return;
-                let box;
-                try {
-                    box = practiceGlyph.getBBox();
-                } catch (error) {
-                    return;
-                }
-                if (!box.width || !box.height) return;
-                const scale = Math.min(1, 236 / box.width, 230 / box.height);
-                if (scale < 0.995) {
-                    practiceGlyph.style.fontSize = `${startingSize * scale}px`;
-                    box = practiceGlyph.getBBox();
-                }
-                const currentX = Number(practiceGlyph.getAttribute('x')) || 160;
-                const currentY = Number(practiceGlyph.getAttribute('y')) || 160;
-                practiceGlyph.setAttribute('x', String(currentX + 160 - (box.x + box.width / 2)));
-                practiceGlyph.setAttribute('y', String(currentY + 160 - (box.y + box.height / 2)));
+                if (requestId !== glyphFitRequest || !glyph) return;
+                // SVG getBBox includes room for unused ascenders and tone marks.
+                // Measure the visible ink relative to the same centred baseline.
+                const style = getComputedStyle(practiceGlyph);
+                const measure = size => {
+                    inkMetrics.font = `${style.fontWeight} ${size}px ${style.fontFamily}`;
+                    inkMetrics.textAlign = 'center';
+                    inkMetrics.textBaseline = 'alphabetic';
+                    return inkMetrics.measureText(glyph);
+                };
+                const m = measure(250);
+                const w = m.actualBoundingBoxLeft + m.actualBoundingBoxRight;
+                const h = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
+                if (!w || !h) return;
+                const size = Math.min(310, 250 * 212 / w, 250 * 196 / h);
+                const box = measure(size);
+                practiceGlyph.style.fontSize = size + 'px';
+                practiceGlyph.setAttribute('x', 160 + (box.actualBoundingBoxLeft - box.actualBoundingBoxRight) / 2);
+                practiceGlyph.setAttribute('y', 160 + (box.actualBoundingBoxAscent - box.actualBoundingBoxDescent) / 2);
             };
-
             requestAnimationFrame(() => {
                 align();
-                document.fonts?.ready?.then(() => {
-                    if (requestId !== glyphFitRequest || practiceGlyph.textContent !== expectedGlyph || currentLanguage?.id !== expectedLanguage) return;
-                    practiceGlyph.style.fontSize = `${startingSize}px`;
-                    practiceGlyph.setAttribute('x', '160');
-                    practiceGlyph.setAttribute('y', '160');
-                    align();
-                });
+                document.fonts?.ready.then(align);
             });
         }
+        function stopSpeech() {
+            speechRequest++;
+            synth?.cancel?.();
+        }
 
-        function letterSpeechText(item) {
-            if (!item || !currentLanguage) return '';
-            const labelParts = item.name.split('·').map(part => part.trim());
-            if (currentLanguage.id === 'thai') return labelParts[0] || item.char;
-            if (currentLanguage.id === 'vietnamese' && item.group !== 'vowel') {
-                return labelParts.slice(1).join(' · ').replace(/[（(].*?[）)]/g, '').trim() || item.char;
-            }
-            return item.char;
+        function canSpeak(language) {
+            if (!speechSupported) return false;
+            // An empty list can mean the browser is still discovering its voices.
+            const voices = synth.getVoices?.() || [];
+            const base = language.langCode.toLowerCase().split('-')[0];
+            return !voices.length || voices.some(voice => voice.lang.toLowerCase().split(/[-_]/)[0] === base);
         }
 
         function speakPracticeItem(item = currentItem, kind = 'letter') {
             if (!item || !currentLanguage) return false;
+            if (!canSpeak(currentLanguage)) {
+                practiceStatus.textContent = `尚無可用的${currentLanguage.name}語音，可繼續描摹或查看讀音提示。`;
+                return false;
+            }
+            const request = ++speechRequest;
             const isLetter = kind === 'letter';
-            const speechText = isLetter ? letterSpeechText(item) : item.speak;
+            const speechText = isLetter ? item.letterSpeak : item.speak;
             return window.speakText(speechText, currentLanguage.langCode, {
                 onStart: () => {
-                    if (currentItem !== item) return;
+                    if (currentItem !== item || speechRequest !== request) return;
                     practiceStatus.textContent = isLetter
-                        ? `正在播放字母名稱：${speechText}`
+                        ? `正在播放：${speechText}`
                         : `正在播放例詞：${item.example}`;
                 },
                 onEnd: () => {
-                    if (currentItem === item) practiceStatus.textContent = '發音播放完成，可沿字形輪廓描摹。';
+                    if (currentItem === item && speechRequest === request) practiceStatus.textContent = '發音播放完成，可沿字形輪廓描摹。';
                 },
                 onError: () => {
-                    if (currentItem === item) practiceStatus.textContent = '這個瀏覽器或裝置目前沒有可用的語音；仍可繼續字形描摹。';
+                    if (currentItem === item && speechRequest === request) practiceStatus.textContent = '語音未能播放。可按發音按鈕重試，或查看讀音提示。';
                 }
             });
         }
 
         function updatePracticeItem(item, { autoSpeak = false } = {}) {
+            const changed = currentItem !== item;
+            if (changed) stopSpeech();
             currentItem = item;
+            const position = { language: currentLanguage.id, item: item.id, group: currentGroup };
+            try { localStorage.setItem(positionKey, JSON.stringify(position)); } catch { /* Session-only practice still works. */ }
             document.getElementById('practice-name').textContent = item.name;
+            practiceSpeak.textContent = item.group === 'tone' ? '聽聲調名'
+                : currentLanguage.id === 'japanese' ? '聽假名' : '聽字母名稱';
             const characterHeading = document.getElementById('practice-character');
             characterHeading.textContent = item.char;
             characterHeading.lang = currentLanguage.langCode;
@@ -555,11 +637,11 @@ document.addEventListener('DOMContentLoaded', () => {
             previousButton.disabled = currentItems.length < 2;
             nextButton.disabled = currentItems.length < 2;
             updateProgressSummary();
-            clearCanvas('可沿淺灰輪廓描摹；輪廓與畫面字形相同，但不代表官方筆順。');
+            if (changed) clearCanvas('沿淺灰字形描摹，或隱藏導引試寫。');
             if (autoSpeak && autoSpeakEnabled) speakPracticeItem(item, 'letter');
         }
 
-        function renderCharacterTabs(language, group = 'all', { autoSpeak = false } = {}) {
+        function renderCharacterTabs(language, group = 'all', { autoSpeak = false, itemId } = {}) {
             currentGroup = group;
             currentItems = group === 'all'
                 ? language.items
@@ -577,17 +659,19 @@ document.addEventListener('DOMContentLoaded', () => {
                 button.addEventListener('click', () => updatePracticeItem(item, { autoSpeak: true }));
                 practiceCharacterTabs.appendChild(button);
             });
-            if (currentItems.length) updatePracticeItem(currentItems[0], { autoSpeak });
+            const selected = currentItems.find(item => item.id === itemId) || currentItems[0];
+            if (selected) updatePracticeItem(selected, { autoSpeak });
+            if (itemId) requestAnimationFrame(centerActiveLetter);
         }
 
-        function renderGroupTabs(language) {
+        function renderGroupTabs(language, selectedGroup) {
             practiceGroupTabs.replaceChildren();
-            [{ id: 'all', label: `全部 · ${language.items.length}` }, ...(language.groups || [])].forEach((group, index) => {
+            [{ id: 'all', label: `全部 · ${language.items.length}` }, ...(language.groups || [])].forEach(group => {
                 const button = document.createElement('button');
                 button.type = 'button';
                 button.textContent = group.label;
-                button.classList.toggle('active', index === 0);
-                button.setAttribute('aria-pressed', String(index === 0));
+                button.classList.toggle('active', group.id === selectedGroup);
+                button.setAttribute('aria-pressed', String(group.id === selectedGroup));
                 button.addEventListener('click', () => {
                     practiceGroupTabs.querySelectorAll('button').forEach(item => {
                         const active = item === button;
@@ -600,8 +684,11 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
-        function selectPracticeLanguage(language, { autoSpeak = false } = {}) {
+        function selectPracticeLanguage(language, { autoSpeak = false, resume } = {}) {
             currentLanguage = language;
+            if (currentWordLanguage !== language) renderWordCards(language);
+            if (currentQuizLanguage !== language) selectQuizLanguage(language);
+            updateAutoSpeakButton();
             practiceLanguageGuide.textContent = language.guide;
             practiceLanguageTabs.querySelectorAll('button').forEach(button => {
                 const isActive = button.dataset.language === language.id;
@@ -612,18 +699,15 @@ document.addEventListener('DOMContentLoaded', () => {
             sources.innerHTML = language.sources.map(source =>
                 `<li><a href="${escapeHTML(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(source.label)}</a></li>`
             ).join('');
-            renderGroupTabs(language);
-            renderCharacterTabs(language, 'all', { autoSpeak });
+            const group = language.groups.some(entry => entry.id === resume?.group) ? resume.group : 'all';
+            renderGroupTabs(language, group);
+            renderCharacterTabs(language, group, { autoSpeak, itemId: resume?.item });
         }
 
-        practiceData.languages.forEach(language => {
-            const button = document.createElement('button');
-            button.type = 'button';
-            button.className = 'practice-language-button';
-            button.dataset.language = language.id;
-            button.innerHTML = `<strong>${escapeHTML(language.name)}</strong><span>${escapeHTML(language.nativeName)}</span>`;
-            button.addEventListener('click', () => selectPracticeLanguage(language, { autoSpeak: true }));
-            practiceLanguageTabs.appendChild(button);
+        addLanguageButtons(practiceLanguageTabs, language => {
+            if (currentLanguage !== language) selectPracticeLanguage(language, { autoSpeak: true });
+            else if (autoSpeakEnabled) speakPracticeItem();
+            syncPracticeHash();
         });
         document.getElementById('practice-notice').textContent = practiceData.notice;
 
@@ -632,10 +716,17 @@ document.addEventListener('DOMContentLoaded', () => {
             const index = currentItems.findIndex(item => item.id === currentItem.id);
             const nextIndex = (index + direction + currentItems.length) % currentItems.length;
             updatePracticeItem(currentItems[nextIndex], { autoSpeak: true });
-            const activeButton = practiceCharacterTabs.querySelector(`[data-item-id="${CSS.escape(currentItems[nextIndex].id)}"]`);
+            centerActiveLetter();
+        }
+
+        function centerActiveLetter() {
+            if (practiceCharacterTabs.classList.contains('expanded')) return;
+            const activeButton = practiceCharacterTabs.querySelector('.practice-character-button.active');
             if (activeButton) {
-                const centeredLeft = activeButton.offsetLeft - (practiceCharacterTabs.clientWidth - activeButton.offsetWidth) / 2;
-                practiceCharacterTabs.scrollTo({ left: Math.max(0, centeredLeft), behavior: 'smooth' });
+                const list = practiceCharacterTabs.getBoundingClientRect();
+                const active = activeButton.getBoundingClientRect();
+                const left = practiceCharacterTabs.scrollLeft + active.left - list.left - (list.width - active.width) / 2;
+                practiceCharacterTabs.scrollTo({ left: Math.max(0, left), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
             }
         }
 
@@ -648,18 +739,17 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         function updateAutoSpeakButton() {
-            if (!speechSupported) {
-                autoSpeakButton.disabled = true;
-                practiceSpeak.disabled = true;
-                practiceExampleSpeak.disabled = true;
+            if (!currentLanguage) return;
+            const available = canSpeak(currentLanguage);
+            autoSpeakButton.disabled = practiceSpeak.disabled = practiceExampleSpeak.disabled = !available;
+            practiceSpeak.title = practiceExampleSpeak.title = available ? '' : '這個瀏覽器目前沒有相符語音';
+            if (!available) {
                 autoSpeakButton.setAttribute('aria-pressed', 'false');
-                autoSpeakButton.textContent = '此裝置無語音';
-                practiceSpeak.title = '此瀏覽器或裝置沒有提供語音合成功能';
-                practiceExampleSpeak.title = '此瀏覽器或裝置沒有提供語音合成功能';
+                autoSpeakButton.textContent = '此語言暫無語音';
                 return;
             }
             autoSpeakButton.setAttribute('aria-pressed', String(autoSpeakEnabled));
-            autoSpeakButton.textContent = `自動播放字母：${autoSpeakEnabled ? '開' : '關'}`;
+            autoSpeakButton.textContent = `自動發音：${autoSpeakEnabled ? '開' : '關'}`;
             autoSpeakButton.classList.toggle('is-off', !autoSpeakEnabled);
         }
 
@@ -672,7 +762,10 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             updateAutoSpeakButton();
             if (autoSpeakEnabled) speakPracticeItem(currentItem, 'letter');
-            else practiceStatus.textContent = '自動播放已關閉；仍可手動聆聽字母名稱或例詞。';
+            else {
+                stopSpeech();
+                practiceStatus.textContent = '自動播放已關閉；仍可手動聆聽發音或例詞。';
+            }
         });
 
         toggleGuideButton.addEventListener('click', () => {
@@ -683,7 +776,7 @@ document.addEventListener('DOMContentLoaded', () => {
         clearButton.addEventListener('click', () => clearCanvas());
         practiceSpeak.addEventListener('click', () => speakPracticeItem(currentItem, 'letter'));
         practiceExampleSpeak.addEventListener('click', () => speakPracticeItem(currentItem, 'example'));
-        updateAutoSpeakButton();
+        synth?.addEventListener?.('voiceschanged', updateAutoSpeakButton);
 
         let isDrawing = false;
         const drawContext = practiceCanvas.getContext('2d');
@@ -737,6 +830,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         function renderWordCards(language) {
+            if (currentWordLanguage !== language && currentView === 'words') stopSpeech();
             currentWordLanguage = language;
             setActiveLanguageButton(wordLanguageTabs, language.id);
             wordGrid.innerHTML = language.starterWords.map(word => {
@@ -746,7 +840,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <h2 lang="${escapeHTML(language.langCode)}">${escapeHTML(word.native)}</h2>
                     <p>${escapeHTML(word.translation)}</p>
                     <div>
-                        <button type="button" data-word-speak="${escapeHTML(word.id)}">播放</button>
+                        <button type="button" data-word-speak="${escapeHTML(word.id)}"${speechSupported ? '' : ' disabled'}>${speechSupported ? '播放' : '暫無語音'}</button>
                         <button type="button" data-word-master="${escapeHTML(word.id)}" aria-pressed="${String(learned)}">${learned ? '已學會' : '標記已學'}</button>
                     </div>
                 </article>`;
@@ -754,7 +848,13 @@ document.addEventListener('DOMContentLoaded', () => {
             wordGrid.querySelectorAll('[data-word-speak]').forEach(button => {
                 button.addEventListener('click', () => {
                     const word = language.starterWords.find(item => item.id === button.dataset.wordSpeak);
-                    if (word) window.speakText(word.native, language.langCode);
+                    if (!word) return;
+                    const onError = () => { button.textContent = '語音不可用'; };
+                    if (!canSpeak(language)) return onError();
+                    window.speakText(word.native, language.langCode, {
+                        onStart: () => { button.textContent = '播放'; },
+                        onError
+                    });
                 });
             });
             wordGrid.querySelectorAll('[data-word-master]').forEach(button => {
@@ -775,29 +875,42 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         function selectQuizLanguage(language) {
+            if (currentView === 'quiz') stopSpeech();
             currentQuizLanguage = language;
+            quizItems = [];
+            quizIndex = quizCorrect = 0;
+            quizAnswered = false;
+            quizListen.onclick = null;
+            quizOptions.replaceChildren();
+            quizStartPanel.hidden = false;
+            quizQuestionPanel.hidden = true;
+            quizStart.textContent = '開始挑戰';
             setActiveLanguageButton(quizLanguageTabs, language.id);
-            quizSummary.textContent = `${language.name}題庫含 ${language.items.length} 個字母與聲調練習項目。每回隨機抽五題。`;
-        }
-
-        function quizPool(language) {
-            const seen = new Set();
-            return language.items.filter(item => {
-                if (seen.has(item.char)) return false;
-                seen.add(item.char);
-                return true;
-            });
+            quizSummary.textContent = `${language.name}有 ${language.items.length} 個練習項目。每回隨機抽五題，答完可看解析。`;
         }
 
         function startQuiz() {
             if (!currentQuizLanguage) return;
-            quizItems = shuffle(quizPool(currentQuizLanguage)).slice(0, 5);
+            // Randomize before deduplicating: Vietnamese “a” can be a vowel or a tone example.
+            const seen = new Set();
+            quizItems = shuffle(currentQuizLanguage.items).filter(item => {
+                if (seen.has(item.char)) return false;
+                seen.add(item.char);
+                return true;
+            }).slice(0, 5);
             quizIndex = 0;
             quizCorrect = 0;
             quizStartPanel.hidden = true;
             quizQuestionPanel.hidden = false;
             renderQuizQuestion();
         }
+
+        const quizText = document.createElement('button');
+        quizText.className = 'btn quiz-text';
+        quizText.type = 'button';
+        quizText.textContent = '改看文字題';
+        quizListen.after(quizText);
+        quizQuestion.setAttribute('aria-live', 'polite');
 
         function renderQuizQuestion() {
             const target = quizItems[quizIndex];
@@ -806,17 +919,38 @@ document.addEventListener('DOMContentLoaded', () => {
             quizFeedback.textContent = '';
             quizFeedback.className = 'quiz-feedback';
             quizNext.hidden = true;
-            const listeningQuestion = quizIndex % 2 === 1;
-            const cue = target.name.replace(target.char, '').replace(/^\s*·?\s*/, '');
-            quizQuestion.textContent = listeningQuestion
-                ? '播放例詞後，選出它對應的練習字母。'
-                : `哪一個字母是「${cue}」？`;
-            quizListen.hidden = !listeningQuestion;
-            quizListen.onclick = () => window.speakText(target.speak, currentQuizLanguage.langCode);
-            const distractors = shuffle(quizPool(currentQuizLanguage).filter(item => item.char !== target.char)).slice(0, 3);
+            const language = currentQuizLanguage;
+            const groupName = language.groups.find(group => group.id === target.group)?.label.split(' · ')[0];
+            const listeningQuestion = quizIndex % 2 === 1 && canSpeak(language);
+            const useText = () => {
+                if (quizItems[quizIndex] !== target || quizAnswered) return;
+                quizQuestion.textContent = `哪個字形符合「${target.cue}」？`;
+                quizText.hidden = quizListen.hidden = true;
+            };
+            quizText.hidden = quizListen.hidden = !listeningQuestion;
+            quizText.onclick = () => { stopSpeech(); useText(); };
+            quizListen.onclick = () => {
+                const request = ++speechRequest;
+                window.speakText(target.letterSpeak, language.langCode, {
+                    onError: () => {
+                        if (request === speechRequest) useText();
+                    }
+                });
+            };
+            if (listeningQuestion) {
+                quizQuestion.textContent = `聽發音，選出對應的${groupName}。`;
+            } else useText();
+            const sounds = new Set([target.letterSpeak]);
+            const chars = new Set([target.char]);
+            const distractors = shuffle(language.items).filter(item => {
+                if (item.group !== target.group || chars.has(item.char) || sounds.has(item.letterSpeak)) return false;
+                chars.add(item.char);
+                sounds.add(item.letterSpeak);
+                return true;
+            }).slice(0, 3);
             const options = shuffle([target, ...distractors]);
             quizOptions.innerHTML = options.map(item =>
-                `<button type="button" data-answer="${escapeHTML(item.id)}" aria-label="選擇 ${escapeHTML(item.char)}">${escapeHTML(item.char)}</button>`
+                `<button type="button" data-answer="${escapeHTML(item.id)}" aria-label="選擇 ${escapeHTML(item.char)}"><span lang="${escapeHTML(language.langCode)}">${escapeHTML(item.char)}</span></button>`
             ).join('');
             quizOptions.querySelectorAll('button').forEach(button => {
                 button.addEventListener('click', () => answerQuiz(button, target));
@@ -824,8 +958,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         function answerQuiz(button, target) {
-            if (quizAnswered) return;
+            if (quizAnswered || quizItems[quizIndex] !== target) return;
             quizAnswered = true;
+            quizText.hidden = true;
             const correct = button.dataset.answer === target.id;
             quizOptions.querySelectorAll('button').forEach(option => {
                 option.disabled = true;
@@ -840,10 +975,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (!hasProgress('letters', currentQuizLanguage.id, target.id)) {
                     progressList('letters', currentQuizLanguage.id).push(target.id);
                 }
-                quizFeedback.textContent = `答對了。${target.example}`;
+                quizFeedback.textContent = `答對了！${target.name}。${target.sound}　例：${target.example}`;
                 quizFeedback.classList.add('correct');
             } else {
-                quizFeedback.textContent = `正確答案是 ${target.char}。${target.example}`;
+                quizFeedback.textContent = `正確答案是 ${target.name}。${target.sound}　例：${target.example}`;
                 quizFeedback.classList.add('wrong');
             }
             saveProgress();
@@ -852,6 +987,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         function advanceQuiz() {
+            if (!quizAnswered || quizQuestionPanel.hidden) return;
+            stopSpeech();
             quizIndex += 1;
             if (quizIndex < quizItems.length) {
                 renderQuizQuestion();
@@ -864,7 +1001,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         addLanguageButtons(wordLanguageTabs, renderWordCards);
-        addLanguageButtons(quizLanguageTabs, selectQuizLanguage);
+        addLanguageButtons(quizLanguageTabs, language => {
+            if (language !== currentQuizLanguage) selectQuizLanguage(language);
+        });
         quizStart.addEventListener('click', startQuiz);
         quizNext.addEventListener('click', advanceQuiz);
 
@@ -906,9 +1045,19 @@ document.addEventListener('DOMContentLoaded', () => {
             `<li><a href="${escapeHTML(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(source.label)}</a></li>`
         ).join('');
 
-        selectPracticeLanguage(practiceData.languages[0], { autoSpeak: true });
-        renderWordCards(practiceData.languages[0]);
-        selectQuizLanguage(practiceData.languages[0]);
+        window.showLearningRoute = (part = '') => {
+            const language = practiceData.languages.find(entry => entry.id === part);
+            const mode = viewTabs.find(tab => tab.dataset.learningView === part)?.dataset.learningView;
+            showView(language ? 'practice' : mode || currentView);
+            if (!currentLanguage || (language && language !== currentLanguage)) {
+                const initial = language || practiceData.languages.find(entry => entry.id === lastLetter?.language)
+                    || practiceData.languages[0];
+                const resume = !currentLanguage && lastLetter?.language === initial.id ? lastLetter : null;
+                const active = document.getElementById('learning-section').classList.contains('active');
+                selectPracticeLanguage(initial, { autoSpeak: currentView === 'practice' && active, resume });
+            }
+        };
+
         renderFeatureCards();
         updateProgressSummary();
         requestAnimationFrame(sizeCanvas);
@@ -971,9 +1120,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const storiesById = Object.fromEntries(historyData.stories.map(story => [story.id, story]));
         let currentLayers = [];
         let overviewLayers = [];
-        let renderTimeout;
         let currentStory = null;
-
+        let activeStep = -1;
+        const map = window.leafletMapInstance;
+        map.setMaxZoom(9);
+        map.zoomControl.setPosition('bottomleft');
         function createNodeIcon(chars, label) {
             return L.divIcon({
                 className: 'node-icon',
@@ -1000,74 +1151,65 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!currentStory) return;
             const step = currentStory.steps[index];
             if (!step) return;
-            clearTimeout(renderTimeout);
+            if (activeStep === index) return;
+            activeStep = index;
             clearLayers(currentLayers);
-            window.leafletMapInstance.flyTo(step.map.center, step.map.zoom, { duration: 0.8 });
-
-            renderTimeout = setTimeout(() => {
-                step.layers.forEach(item => {
-                    if (item.type === 'node') {
-                        currentLayers.push(L.marker([item.lat, item.lng], {
-                            icon: createNodeIcon(item.chars, item.label)
-                        }).addTo(window.leafletMapInstance));
-                    } else if (item.type === 'arrow') {
-                        currentLayers.push(L.polyline([item.start, item.end], {
-                            ...arrowStyle(item, currentStory),
-                            className: `flow-line relation-${item.relation || 'descent'}`
-                        }).addTo(window.leafletMapInstance));
-                    }
+            const nodes = step.layers.filter(item => item.type === 'node');
+            map.stop();
+            if (nodes.length > 1) {
+                map.fitBounds(nodes.map(node => [node.lat, node.lng]), {
+                    padding: [Math.min(map.getSize().x / 4, 95), 52], maxZoom: Math.max(6, step.map.zoom), animate: false
                 });
-            }, 850);
+            } else map.setView(step.map.center, step.map.zoom, { animate: false });
+            for (const item of step.layers) {
+                if (item.type === 'node') {
+                    currentLayers.push(L.marker([item.lat, item.lng], {
+                        icon: createNodeIcon(item.chars, item.label), keyboard: false, interactive: false
+                    }).addTo(map));
+                } else if (item.type === 'arrow') {
+                    currentLayers.push(L.polyline([item.start, item.end], {
+                        ...arrowStyle(item, currentStory), interactive: false,
+                        className: 'flow-line relation-' + (item.relation || 'descent')
+                    }).addTo(map));
+                }
+            }
+            storyContainer.querySelectorAll('.step').forEach(el => el.classList.toggle('active', Number(el.dataset.index) === index));
         }
 
         function renderStoryIndex() {
             currentStory = null;
-            clearTimeout(renderTimeout);
-            clearLayers(currentLayers);
-            clearLayers(overviewLayers);
             backBtn.style.display = 'none';
             storyContainer.classList.add('active', 'history-index');
-            storyContainer.scrollTop = 0;
             storyContainer.innerHTML = `
                 <div class="history-index-inner">
-                    <p class="eyebrow">SCRIPT HISTORY</p>
-                    <h1>選擇一條文字歷史路線</h1>
-                    <p class="history-method">${escapeHTML(historyData.methodNote)}</p>
-                    <div class="history-route-list">
-                        ${historyData.stories.map(story => `
-                            <button class="history-route-card" data-story="${escapeHTML(story.id)}" style="--route-color:${escapeHTML(story.color)}">
-                                <span class="history-route-category">${escapeHTML(story.category)}</span>
-                                <strong>${escapeHTML(story.title)}</strong>
-                                <small>${escapeHTML(story.summary)}</small>
-                            </button>
-                        `).join('')}
-                    </div>
+                    <p class="kicker">SCRIPT HISTORY</p>
+                    <h1>文字傳播地圖</h1>
+                    <p class="history-method">${escapeHTML(historyData.methodNote)} 底圖為現代地理參照，並不代表當時疆域。</p>
                     <div class="history-legend">
                         <span><i class="legend-line solid"></i>${escapeHTML(historyData.relationTypes.descent)}</span>
                         <span><i class="legend-line dashed"></i>${escapeHTML(historyData.relationTypes.adaptation)}</span>
                         <span><i class="legend-line dotted"></i>${escapeHTML(historyData.relationTypes.context)}</span>
                     </div>
+                    <div class="history-route-list">
+                        ${historyData.stories.map(story => `
+                            <a class="history-route-card" href="#history/${story.id}" style="--route-color:${escapeHTML(story.color)}">
+                                <strong>${escapeHTML(story.title)}</strong>
+                                <small>${escapeHTML(story.summary)}</small>
+                            </a>`).join('')}
+                    </div>
                 </div>`;
-
-            storyContainer.querySelectorAll('[data-story]').forEach(button => {
-                button.addEventListener('click', () => startStory(button.dataset.story));
-            });
-
-            window.leafletMapInstance.flyTo([25, 35], 2, { duration: 0.8 });
-            historyData.stories.forEach(story => {
+            map.fitBounds(historyData.stories.map(s => [s.origin.lat, s.origin.lng]), {padding:[24,32], maxZoom: 3, animate:false});
+            for (const story of historyData.stories) {
                 const icon = L.divIcon({
-                    className: 'global-origin',
-                    iconSize: [18, 18],
+                    className: 'global-origin', iconSize: [18, 18],
                     html: `<div class="origin-marker" style="--route-color:${escapeHTML(story.color)}" aria-hidden="true"></div>`
                 });
-                const marker = L.marker([story.origin.lat, story.origin.lng], { icon }).addTo(window.leafletMapInstance);
+                const marker = L.marker([story.origin.lat, story.origin.lng], { icon, title: story.title }).addTo(map);
                 marker.bindTooltip(story.title, { direction: 'top', offset: [0, -8] });
-                marker.on('click', () => startStory(story.id));
+                marker.on('click', () => { location.hash = 'history/' + story.id; });
                 overviewLayers.push(marker);
-            });
-            setTimeout(() => window.leafletMapInstance.invalidateSize(), 50);
+            }
         }
-
         function renderStoryHTML(story) {
             const sourcesHTML = story.sources.map(source =>
                 `<li><a href="${escapeHTML(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(source.label)}</a></li>`
@@ -1075,43 +1217,53 @@ document.addEventListener('DOMContentLoaded', () => {
 
             return story.steps.map((step, index) => `
                 <article class="step" data-index="${index}">
-                    <p class="step-period">${escapeHTML(step.period)}</p>
+                    <p class="step-period">${index+1} / ${story.steps.length}　${escapeHTML(step.period)}</p>
                     <h2>${escapeHTML(step.title)}</h2>
                     <p>${escapeHTML(step.body)}</p>
                     <span class="relation-badge">${escapeHTML(step.relation)}</span>
+                    <div class="actions">
+                        ${index ? `<button class="btn" data-step="${index-1}">上一段</button>` : ''}
+                        ${index+1 < story.steps.length ? `<button class="btn solid" data-step="${index+1}">下一段</button>` : '<a class="btn solid" href="#history">全部路線</a>'}
+                    </div>
                     ${index === story.steps.length - 1 ? `<details class="story-sources"><summary>資料來源與延伸閱讀</summary><ul>${sourcesHTML}</ul></details>` : ''}
                 </article>
             `).join('');
         }
 
-        function startStory(storyId) {
-            currentStory = storiesById[storyId];
-            if (!currentStory) return;
-            clearLayers(overviewLayers);
-            storyContainer.classList.remove('history-index');
-            storyContainer.innerHTML = renderStoryHTML(currentStory);
-            storyContainer.scrollTop = 0;
-            backBtn.style.display = 'block';
-            storyContainer.querySelectorAll('.step').forEach(step => observer.observe(step));
-            setTimeout(() => {
-                window.leafletMapInstance.invalidateSize();
-                renderMapStep(0);
-                storyContainer.querySelector('.step')?.classList.add('active');
-            }, 80);
-        }
-
-        backBtn.addEventListener('click', renderStoryIndex);
-
         const observer = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (!entry.isIntersecting || !currentStory) return;
-                storyContainer.querySelectorAll('.step').forEach(step => step.classList.remove('active'));
-                entry.target.classList.add('active');
-                renderMapStep(Number(entry.target.dataset.index));
-            });
-        }, { root: storyContainer, rootMargin: '-40% 0px -40% 0px', threshold: 0 });
-
-        renderStoryIndex();
-        return true;
+            if (!currentStory) return;
+            const entry = entries.find(e => e.isIntersecting && e.target.isConnected);
+            if (entry) renderMapStep(Number(entry.target.dataset.index));
+        }, { root: storyContainer, rootMargin: '-35% 0px -60% 0px', threshold: 0 });
+        storyContainer.addEventListener('click', event => {
+            const button = event.target.closest('[data-step]');
+            if (!button) return;
+            const i = Number(button.dataset.step);
+            const step = storyContainer.querySelector('[data-index="' + i + '"]');
+            storyContainer.scrollTop = step.offsetTop;
+            renderMapStep(i);
+            step.focus({preventScroll:true});
+        });
+        return storyId => {
+            observer.disconnect();
+            map.invalidateSize({animate:false});
+            clearLayers(overviewLayers);
+            clearLayers(currentLayers);
+            activeStep = -1;
+            currentStory = Object.hasOwn(storiesById, storyId) ? storiesById[storyId] : null;
+            if (!currentStory) renderStoryIndex();
+            else {
+                storyContainer.classList.remove('history-index');
+                storyContainer.innerHTML = renderStoryHTML(currentStory);
+                backBtn.style.display = 'block';
+                storyContainer.querySelectorAll('.step').forEach(step => {
+                    step.tabIndex = -1;
+                    observer.observe(step);
+                });
+                renderMapStep(0);
+            }
+            storyContainer.scrollTop = 0;
+        };
     }
+    navigate();
 });

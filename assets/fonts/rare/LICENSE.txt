@@ -1,0 +1,248 @@
+Atlas Glyphs · Noto 字型來源和授權
+
+以下為未修改的 Fontsource WOFF2 分區字型。網頁以 unicode-range 選用，各檔案原始下載網址與版權聲明如下。
+The following unmodified Fontsource webfont files are distributed under the SIL Open Font License 1.1. Each source package contains the same license text, reproduced in full below.
+
+noto-sans-glagolitic-glagolitic-400-normal.woff2
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/glagolitic)
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-glagolitic@5.3.1/files/noto-sans-glagolitic-glagolitic-400-normal.woff2
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-glagolitic@5.3.1/LICENSE
+
+noto-sans-armenian-armenian-400-normal.woff2
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/armenian)
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-armenian@5.3.1/files/noto-sans-armenian-armenian-400-normal.woff2
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-armenian@5.3.1/LICENSE
+
+noto-sans-phoenician-phoenician-400-normal.woff2
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/phoenician)
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-phoenician@5.3.1/files/noto-sans-phoenician-phoenician-400-normal.woff2
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-phoenician@5.3.1/LICENSE
+
+noto-sans-imperial-aramaic-imperial-aramaic-400-normal.woff2
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/imperial-aramaic)
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-imperial-aramaic@5.3.1/files/noto-sans-imperial-aramaic-imperial-aramaic-400-normal.woff2
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-imperial-aramaic@5.3.1/LICENSE
+
+noto-sans-syriac-syriac-400-normal.woff2
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/syriac)
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-syriac@5.3.1/files/noto-sans-syriac-syriac-400-normal.woff2
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-syriac@5.3.1/LICENSE
+
+noto-sans-cuneiform-cuneiform-400-normal.woff2
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/cuneiform)
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-cuneiform@5.3.1/files/noto-sans-cuneiform-cuneiform-400-normal.woff2
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-cuneiform@5.3.1/LICENSE
+
+noto-sans-egyptian-hieroglyphs-egyptian-hieroglyphs-400-normal.woff2
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/egyptian-hieroglyphs)
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-egyptian-hieroglyphs@5.3.1/files/noto-sans-egyptian-hieroglyphs-egyptian-hieroglyphs-400-normal.woff2
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-egyptian-hieroglyphs@5.3.1/LICENSE
+
+noto-sans-brahmi-brahmi-400-normal.woff2
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/brahmi)
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-brahmi@5.3.1/files/noto-sans-brahmi-brahmi-400-normal.woff2
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-brahmi@5.3.1/LICENSE
+
+noto-sans-old-italic-old-italic-400-normal.woff2
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/old-italic)
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-old-italic@5.3.1/files/noto-sans-old-italic-old-italic-400-normal.woff2
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-old-italic@5.3.1/LICENSE
+
+noto-sans-thai-looped-thai-400-normal.woff2
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/thai)
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-thai-looped@5.3.1/files/noto-sans-thai-looped-thai-400-normal.woff2
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-thai-looped@5.3.1/LICENSE
+
+noto-sans-ethiopic-ethiopic-400-normal.woff2
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/ethiopic)
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-ethiopic@5.3.1/files/noto-sans-ethiopic-ethiopic-400-normal.woff2
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-ethiopic@5.3.1/LICENSE
+
+noto-sans-vai-vai-400-normal.woff2
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/vai)
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-vai@5.3.1/files/noto-sans-vai-vai-400-normal.woff2
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-vai@5.3.1/LICENSE
+
+noto-sans-nko-nko-400-normal.woff2
+Google Inc.
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/nko)
+https://github.com/google/fonts/blob/main/ofl/notosansnko/OFL.txt
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-nko@5.3.1/files/noto-sans-nko-nko-400-normal.woff2
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-nko@5.3.1/LICENSE
+
+noto-sans-cherokee-cherokee-400-normal.woff2
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/cherokee)
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-cherokee@5.3.1/files/noto-sans-cherokee-cherokee-400-normal.woff2
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-cherokee@5.3.1/LICENSE
+
+noto-sans-devanagari-devanagari-400-normal.woff2
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/devanagari)
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-devanagari@5.3.2/files/noto-sans-devanagari-devanagari-400-normal.woff2
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-devanagari@5.3.2/LICENSE
+
+noto-sans-bengali-bengali-400-normal.woff2
+Copyright 2025 The Noto Project Authors (https://github.com/notofonts/bengali)
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-bengali@5.3.1/files/noto-sans-bengali-bengali-400-normal.woff2
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-bengali@5.3.1/LICENSE
+
+noto-sans-tamil-tamil-400-normal.woff2
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/tamil)
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-tamil@5.3.1/files/noto-sans-tamil-tamil-400-normal.woff2
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-tamil@5.3.1/LICENSE
+
+noto-sans-sinhala-sinhala-400-normal.woff2
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/sinhala)
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sinhala@5.3.1/files/noto-sans-sinhala-sinhala-400-normal.woff2
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-sinhala@5.3.1/LICENSE
+
+noto-sans-lao-lao-400-normal.woff2
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/lao)
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-lao@5.3.1/files/noto-sans-lao-lao-400-normal.woff2
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-lao@5.3.1/LICENSE
+
+noto-sans-khmer-khmer-400-normal.woff2
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/khmer)
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-khmer@5.3.1/files/noto-sans-khmer-khmer-400-normal.woff2
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-khmer@5.3.1/LICENSE
+
+noto-sans-myanmar-myanmar-400-normal.woff2
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/myanmar)
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-myanmar@5.3.1/files/noto-sans-myanmar-myanmar-400-normal.woff2
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-myanmar@5.3.1/LICENSE
+
+noto-sans-arabic-arabic-400-normal.woff2
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic)
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-arabic@5.3.1/files/noto-sans-arabic-arabic-400-normal.woff2
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-arabic@5.3.1/LICENSE
+
+noto-sans-hebrew-hebrew-400-normal.woff2
+Copyright 2024 The Noto Project Authors (https://github.com/notofonts/hebrew)
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-hebrew@5.3.1/files/noto-sans-hebrew-hebrew-400-normal.woff2
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-hebrew@5.3.1/LICENSE
+
+noto-sans-gujarati-gujarati-400-normal.woff2
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/gujarati)
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-gujarati@5.3.1/files/noto-sans-gujarati-gujarati-400-normal.woff2
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-gujarati@5.3.1/LICENSE
+
+noto-sans-gurmukhi-gurmukhi-400-normal.woff2
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/gurmukhi)
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-gurmukhi@5.3.1/files/noto-sans-gurmukhi-gurmukhi-400-normal.woff2
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-gurmukhi@5.3.1/LICENSE
+
+noto-sans-oriya-oriya-400-normal.woff2
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/oriya)
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-oriya@5.3.1/files/noto-sans-oriya-oriya-400-normal.woff2
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-oriya@5.3.1/LICENSE
+
+noto-sans-kannada-kannada-400-normal.woff2
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/kannada)
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kannada@5.3.1/files/noto-sans-kannada-kannada-400-normal.woff2
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-kannada@5.3.1/LICENSE
+
+noto-sans-telugu-telugu-400-normal.woff2
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/telugu)
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-telugu@5.3.1/files/noto-sans-telugu-telugu-400-normal.woff2
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-telugu@5.3.1/LICENSE
+
+noto-sans-malayalam-malayalam-400-normal.woff2
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/malayalam)
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-malayalam@5.3.1/files/noto-sans-malayalam-malayalam-400-normal.woff2
+https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-malayalam@5.3.1/LICENSE
+
+noto-serif-tibetan-tibetan-400-normal.woff2
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/tibetan)
+https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-tibetan@5.3.1/files/noto-serif-tibetan-tibetan-400-normal.woff2
+https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-tibetan@5.3.1/LICENSE
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.

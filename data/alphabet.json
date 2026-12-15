@@ -1,29 +1,232 @@
 {
-  "title": "全音素文字（Alphabet）",
-  "description": "Alphabet 以地位相近的字母分別記錄輔音與元音。希臘字母由腓尼基文字改造而來，部分原本表示閃米特語輔音的符號被重新用作元音；拉丁字母則經由希臘字母的西方變體與古義大利文字傳承。下表是代表性字形的歷史對照，不表示每個現代字母都沿同一條直線、以相同音值演化。古希臘欄使用 Greek Unicode 字元，古義大利欄使用 U+10300–U+1032F 字元。",
+  "title": "全音素文字｜同一個字母，如何走出不同路線？",
+  "description": "先依第一欄的腓尼基轉寫與希臘字母名對齊。希臘書寫者將部分輔音字母改作母音，例如 ʾ 對應的 Α。西部希臘字母經伊特拉斯坎等古義大利傳統影響拉丁字母；拉丁 C 後來加筆分出 G。最後一欄是另一路受希臘字母影響的西里爾字形，不由拉丁字母演變而來。以 Β 為例，俄語 В 轉寫作 v，另有 Б 表示 b。表中是代表字形，並非同時期碑刻摹本；空格只表示未列對照，不表示字母已消失。",
   "headers": [
-    { "name": "歷史名稱／大致音值" },
-    { "name": "腓尼基文字", "langCode": "" },
-    { "name": "希臘字母", "langCode": "el-GR" },
-    { "name": "古義大利文字", "langCode": "" },
-    { "name": "拉丁字母", "langCode": "en-US" },
-    { "name": "西里爾字母", "langCode": "ru-RU" }
+    {
+      "name": "轉寫／希臘字母名",
+      "langCode": ""
+    },
+    {
+      "name": "腓尼基",
+      "langCode": ""
+    },
+    {
+      "name": "希臘",
+      "langCode": ""
+    },
+    {
+      "name": "古義大利",
+      "langCode": ""
+    },
+    {
+      "name": "拉丁",
+      "langCode": ""
+    },
+    {
+      "name": "西里爾（另支）",
+      "langCode": ""
+    }
   ],
   "rows": [
-    { "phonetic": "ʾālep → alpha / a", "characters": [{ "char": "𐤀" }, { "char": "Α α" }, { "char": "𐌀" }, { "char": "A a" }, { "char": "А а" }] },
-    { "phonetic": "bēt → beta / b", "characters": [{ "char": "𐤁" }, { "char": "Β β" }, { "char": "𐌁" }, { "char": "B b" }, { "char": "Б б" }] },
-    { "phonetic": "gīml → gamma / g", "characters": [{ "char": "𐤂" }, { "char": "Γ γ" }, { "char": "𐌂" }, { "char": "C c / G g" }, { "char": "Г г" }] },
-    { "phonetic": "dālet → delta / d", "characters": [{ "char": "𐤃" }, { "char": "Δ δ" }, { "char": "𐌃" }, { "char": "D d" }, { "char": "Д д" }] },
-    { "phonetic": "hē → epsilon / e", "characters": [{ "char": "𐤄" }, { "char": "Ε ε" }, { "char": "𐌄" }, { "char": "E e" }, { "char": "Е е" }] },
-    { "phonetic": "yōd → iota / i", "characters": [{ "char": "𐤉" }, { "char": "Ι ι" }, { "char": "𐌉" }, { "char": "I i / J j" }, { "char": "І і" }] },
-    { "phonetic": "kāp → kappa / k", "characters": [{ "char": "𐤊" }, { "char": "Κ κ" }, { "char": "𐌊" }, { "char": "K k" }, { "char": "К к" }] },
-    { "phonetic": "lāmed → lambda / l", "characters": [{ "char": "𐤋" }, { "char": "Λ λ" }, { "char": "𐌋" }, { "char": "L l" }, { "char": "Л л" }] },
-    { "phonetic": "mēm → mu / m", "characters": [{ "char": "𐤌" }, { "char": "Μ μ" }, { "char": "𐌌" }, { "char": "M m" }, { "char": "М м" }] },
-    { "phonetic": "nūn → nu / n", "characters": [{ "char": "𐤍" }, { "char": "Ν ν" }, { "char": "𐌍" }, { "char": "N n" }, { "char": "Н н" }] },
-    { "phonetic": "ʿayin → omicron / o", "characters": [{ "char": "𐤏" }, { "char": "Ο ο" }, { "char": "𐌏" }, { "char": "O o" }, { "char": "О о" }] },
-    { "phonetic": "pē → pi / p", "characters": [{ "char": "𐤐" }, { "char": "Π π" }, { "char": "𐌐" }, { "char": "P p" }, { "char": "П п" }] },
-    { "phonetic": "rēš → rho / r", "characters": [{ "char": "𐤓" }, { "char": "Ρ ρ" }, { "char": "𐌓" }, { "char": "R r" }, { "char": "Р р" }] },
-    { "phonetic": "šīn → sigma / s", "characters": [{ "char": "𐤔" }, { "char": "Σ σ ς" }, { "char": "𐌔" }, { "char": "S s" }, { "char": "С с" }] },
-    { "phonetic": "tāw → tau / t", "characters": [{ "char": "𐤕" }, { "char": "Τ τ" }, { "char": "𐌕" }, { "char": "T t" }, { "char": "Т т" }] }
+    {
+      "phonetic": "ʾ · alpha",
+      "characters": [
+        { "char": "𐤀" },
+        { "char": "Α α" },
+        { "char": "𐌀" },
+        { "char": "A a" },
+        { "char": "А а" }
+      ]
+    },
+    {
+      "phonetic": "b · beta",
+      "characters": [
+        { "char": "𐤁" },
+        { "char": "Β β" },
+        { "char": "𐌁" },
+        { "char": "B b" },
+        { "char": "В в" }
+      ]
+    },
+    {
+      "phonetic": "g · gamma",
+      "characters": [
+        { "char": "𐤂" },
+        { "char": "Γ γ" },
+        { "char": "𐌂" },
+        { "char": "C / G" },
+        { "char": "Г г" }
+      ]
+    },
+    {
+      "phonetic": "d · delta",
+      "characters": [
+        { "char": "𐤃" },
+        { "char": "Δ δ" },
+        { "char": "𐌃" },
+        { "char": "D d" },
+        { "char": "Д д" }
+      ]
+    },
+    {
+      "phonetic": "h · epsilon",
+      "characters": [
+        { "char": "𐤄" },
+        { "char": "Ε ε" },
+        { "char": "𐌄" },
+        { "char": "E e" },
+        { "char": "Е е" }
+      ]
+    },
+    {
+      "phonetic": "w · digamma",
+      "characters": [
+        { "char": "𐤅" },
+        { "char": "Ϝ ϝ" },
+        { "char": "𐌅" },
+        { "char": "F f" },
+        { "char": "" }
+      ]
+    },
+    {
+      "phonetic": "y · iota",
+      "characters": [
+        { "char": "𐤉" },
+        { "char": "Ι ι" },
+        { "char": "𐌉" },
+        { "char": "I i" },
+        { "char": "І і" }
+      ]
+    },
+    {
+      "phonetic": "k · kappa",
+      "characters": [
+        { "char": "𐤊" },
+        { "char": "Κ κ" },
+        { "char": "𐌊" },
+        { "char": "K k" },
+        { "char": "К к" }
+      ]
+    },
+    {
+      "phonetic": "l · lambda",
+      "characters": [
+        { "char": "𐤋" },
+        { "char": "Λ λ" },
+        { "char": "𐌋" },
+        { "char": "L l" },
+        { "char": "Л л" }
+      ]
+    },
+    {
+      "phonetic": "m · mu",
+      "characters": [
+        { "char": "𐤌" },
+        { "char": "Μ μ" },
+        { "char": "𐌌" },
+        { "char": "M m" },
+        { "char": "М м" }
+      ]
+    },
+    {
+      "phonetic": "n · nu",
+      "characters": [
+        { "char": "𐤍" },
+        { "char": "Ν ν" },
+        { "char": "𐌍" },
+        { "char": "N n" },
+        { "char": "Н н" }
+      ]
+    },
+    {
+      "phonetic": "ʿ · omicron",
+      "characters": [
+        { "char": "𐤏" },
+        { "char": "Ο ο" },
+        { "char": "𐌏" },
+        { "char": "O o" },
+        { "char": "О о" }
+      ]
+    },
+    {
+      "phonetic": "p · pi",
+      "characters": [
+        { "char": "𐤐" },
+        { "char": "Π π" },
+        { "char": "𐌐" },
+        { "char": "P p" },
+        { "char": "П п" }
+      ]
+    },
+    {
+      "phonetic": "q · 古 koppa",
+      "characters": [
+        { "char": "𐤒" },
+        { "char": "Ϙ ϙ" },
+        { "char": "𐌒" },
+        { "char": "Q q" },
+        { "char": "" }
+      ]
+    },
+    {
+      "phonetic": "r · rho",
+      "characters": [
+        { "char": "𐤓" },
+        { "char": "Ρ ρ" },
+        { "char": "𐌓" },
+        { "char": "R r" },
+        { "char": "Р р" }
+      ]
+    },
+    {
+      "phonetic": "š · sigma",
+      "characters": [
+        { "char": "𐤔" },
+        { "char": "Σ σ ς" },
+        { "char": "𐌔" },
+        { "char": "S s" },
+        { "char": "С с" }
+      ]
+    },
+    {
+      "phonetic": "t · tau",
+      "characters": [
+        { "char": "𐤕" },
+        { "char": "Τ τ" },
+        { "char": "𐌕" },
+        { "char": "T t" },
+        { "char": "Т т" }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "Unicode 17 §10.3 Phoenician",
+      "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-10/#G26686"
+    },
+    {
+      "label": "Unicode 17 §7.2 Greek",
+      "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-7/#G10832"
+    },
+    {
+      "label": "Unicode 17 §8.6 古義大利文字",
+      "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-8/#G27379"
+    },
+    {
+      "label": "Unicode 17 §7.4 Cyrillic",
+      "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-7/#G10850"
+    },
+    {
+      "label": "Rex Wallace｜拉丁字母史，表 2.4 與圖 2.5",
+      "url": "https://www.uvm.edu/~jbailly/courses/LundquistLatinHistoryPrehistory/Wallace%20Latin%20alphabet%20from%20Clackson%202013%20Companion%20to%20the%20Latin%20Language-2.pdf#page=11"
+    },
+    {
+      "label": "美國國會圖書館｜俄語轉寫表",
+      "url": "https://www.loc.gov/catdir/cpso/romanization/russian.pdf"
+    },
+    {
+      "label": "Unicode 字碼表｜古義大利文字",
+      "url": "https://www.unicode.org/charts/PDF/U10300.pdf"
+    }
   ]
 }

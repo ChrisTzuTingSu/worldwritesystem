@@ -1,0 +1,271 @@
+/* Unmodified Fontsource Noto subsets. Credits and SIL OFL: ../assets/fonts/rare/LICENSE.txt.
+   Only script-specific ranges are selected, leaving Latin, CJK, shared punctuation and combining marks to the text face. */
+@font-face {
+    font-family: 'Atlas Glyphs';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/rare/noto-sans-glagolitic-glagolitic-400-normal.woff2') format('woff2');
+    unicode-range: U+2C00-2C5F, U+1E000-1E02A;
+}
+
+@font-face {
+    font-family: 'Atlas Glyphs';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/rare/noto-sans-armenian-armenian-400-normal.woff2') format('woff2');
+    unicode-range: U+0530-058F, U+FB13-FB17;
+}
+
+@font-face {
+    font-family: 'Atlas Glyphs';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/rare/noto-sans-phoenician-phoenician-400-normal.woff2') format('woff2');
+    unicode-range: U+10900-1091F;
+}
+
+@font-face {
+    font-family: 'Atlas Glyphs';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/rare/noto-sans-imperial-aramaic-imperial-aramaic-400-normal.woff2') format('woff2');
+    unicode-range: U+10840-1085F;
+}
+
+@font-face {
+    font-family: 'Atlas Glyphs';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/rare/noto-sans-syriac-syriac-400-normal.woff2') format('woff2');
+    unicode-range: U+0700-074F, U+0860-086A;
+}
+
+@font-face {
+    font-family: 'Atlas Glyphs';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/rare/noto-sans-cuneiform-cuneiform-400-normal.woff2') format('woff2');
+    unicode-range: U+12000-12543;
+}
+
+@font-face {
+    font-family: 'Atlas Glyphs';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/rare/noto-sans-egyptian-hieroglyphs-egyptian-hieroglyphs-400-normal.woff2') format('woff2');
+    unicode-range: U+13000-13455, U+13460-143FA;
+}
+
+@font-face {
+    font-family: 'Atlas Glyphs';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/rare/noto-sans-brahmi-brahmi-400-normal.woff2') format('woff2');
+    unicode-range: U+11000-1107F;
+}
+
+@font-face {
+    font-family: 'Atlas Glyphs';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/rare/noto-sans-old-italic-old-italic-400-normal.woff2') format('woff2');
+    unicode-range: U+10300-1032F;
+}
+
+@font-face {
+    font-family: 'Atlas Glyphs';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/rare/noto-sans-thai-looped-thai-400-normal.woff2') format('woff2');
+    unicode-range: U+0E01-0E5B;
+}
+
+@font-face {
+    font-family: 'Atlas Glyphs';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/rare/noto-sans-ethiopic-ethiopic-400-normal.woff2') format('woff2');
+    unicode-range: U+1200-1399, U+2D80-2DDE, U+AB01-AB2E, U+1E7E0-1E7FE;
+}
+
+@font-face {
+    font-family: 'Atlas Glyphs';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/rare/noto-sans-vai-vai-400-normal.woff2') format('woff2');
+    unicode-range: U+A500-A62B;
+}
+
+@font-face {
+    font-family: 'Atlas Glyphs';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/rare/noto-sans-nko-nko-400-normal.woff2') format('woff2');
+    unicode-range: U+07C0-07FF;
+}
+
+@font-face {
+    font-family: 'Atlas Glyphs';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/rare/noto-sans-cherokee-cherokee-400-normal.woff2') format('woff2');
+    unicode-range: U+13A0-13FF, U+AB70-ABBF;
+}
+
+@font-face {
+    font-family: 'Atlas Glyphs';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/rare/noto-sans-devanagari-devanagari-400-normal.woff2') format('woff2');
+    unicode-range: U+0900-097F, U+1CD0-1CFA, U+A8E0-A8FF, U+11B00-11B0A;
+}
+
+@font-face {
+    font-family: 'Atlas Glyphs';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/rare/noto-sans-bengali-bengali-400-normal.woff2') format('woff2');
+    unicode-range: U+0980-09FE;
+}
+
+@font-face {
+    font-family: 'Atlas Glyphs';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/rare/noto-sans-tamil-tamil-400-normal.woff2') format('woff2');
+    unicode-range: U+0B82-0BFA;
+}
+
+@font-face {
+    font-family: 'Atlas Glyphs';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/rare/noto-sans-sinhala-sinhala-400-normal.woff2') format('woff2');
+    unicode-range: U+0D81-0DF4, U+111E1-111F4;
+}
+
+@font-face {
+    font-family: 'Atlas Glyphs';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/rare/noto-sans-lao-lao-400-normal.woff2') format('woff2');
+    unicode-range: U+0E81-0EDF;
+}
+
+@font-face {
+    font-family: 'Atlas Glyphs';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/rare/noto-sans-khmer-khmer-400-normal.woff2') format('woff2');
+    unicode-range: U+1780-17FF, U+19E0-19FF;
+}
+
+@font-face {
+    font-family: 'Atlas Glyphs';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/rare/noto-sans-myanmar-myanmar-400-normal.woff2') format('woff2');
+    unicode-range: U+1000-109F, U+A9E0-A9FE, U+AA60-AA7F, U+116D0-116E3;
+}
+
+@font-face {
+    font-family: 'Atlas Glyphs';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/rare/noto-sans-arabic-arabic-400-normal.woff2') format('woff2');
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-089F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFC;
+}
+
+@font-face {
+    font-family: 'Atlas Glyphs';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/rare/noto-sans-hebrew-hebrew-400-normal.woff2') format('woff2');
+    unicode-range: U+0590-05FF, U+FB1D-FB4F;
+}
+
+@font-face {
+    font-family: 'Atlas Glyphs';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/rare/noto-sans-gujarati-gujarati-400-normal.woff2') format('woff2');
+    unicode-range: U+0A80-0AFF;
+}
+
+@font-face {
+    font-family: 'Atlas Glyphs';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/rare/noto-sans-gurmukhi-gurmukhi-400-normal.woff2') format('woff2');
+    unicode-range: U+0A01-0A76;
+}
+
+@font-face {
+    font-family: 'Atlas Glyphs';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/rare/noto-sans-oriya-oriya-400-normal.woff2') format('woff2');
+    unicode-range: U+0B01-0B77;
+}
+
+@font-face {
+    font-family: 'Atlas Glyphs';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/rare/noto-sans-kannada-kannada-400-normal.woff2') format('woff2');
+    unicode-range: U+0C80-0CF3;
+}
+
+@font-face {
+    font-family: 'Atlas Glyphs';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/rare/noto-sans-telugu-telugu-400-normal.woff2') format('woff2');
+    unicode-range: U+0C00-0C7F;
+}
+
+@font-face {
+    font-family: 'Atlas Glyphs';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/rare/noto-sans-malayalam-malayalam-400-normal.woff2') format('woff2');
+    unicode-range: U+0D00-0D7F;
+}
+
+@font-face {
+    font-family: 'Atlas Glyphs';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../assets/fonts/rare/noto-serif-tibetan-tibetan-400-normal.woff2') format('woff2');
+    unicode-range: U+0F00-0FFF;
+}

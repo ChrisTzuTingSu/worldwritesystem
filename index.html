@@ -3,89 +3,93 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>全球文字演化與書寫系統圖鑑</title>
-    
-    <!-- Leaflet 資源 -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    
-    <!-- svgMap 與其必備的縮放引擎 svg-pan-zoom -->
-    <script src="https://cdn.jsdelivr.net/npm/svg-pan-zoom@3.6.1/dist/svg-pan-zoom.min.js"></script>
-    <link href="https://cdn.jsdelivr.net/npm/svgmap@2.12.2/dist/svgMap.min.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/svgmap@2.12.2/dist/svgMap.min.js"></script>
-    
+    <title>世界文字圖鑑｜文字學與歷史語言學自學課程</title>
+    <meta name="description" content="20 堂自學課、文字標本、語系分支、歷史地圖與四語練習。從實際書寫材料和音變規律，學會辨別文字傳播與語言親緣。">
+    <link rel="icon" href="assets/seal.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/leaflet.css">
+    <link rel="stylesheet" href="css/rare.css">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/atlas.css">
+    <link rel="stylesheet" href="css/families.css">
+    <link rel="stylesheet" href="css/geography.css">
 </head>
 <body>
-
     <nav id="global-nav" aria-label="主要導覽">
         <div class="nav-shell">
-            <div class="nav-brand" aria-label="全球文字演化與書寫系統圖鑑">
-                <span class="nav-monogram">文</span>
-                <span>世界文字圖鑑</span>
-            </div>
-            <button id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
-                <span aria-hidden="true">☰</span><span>選單</span>
-            </button>
+            <a class="nav-brand" href="#home"><img src="assets/seal.svg" alt="" width="36" height="39">世界文字圖鑑</a>
             <div id="nav-links" class="nav-links">
-                <button data-target="home-section" class="active">首頁概念</button>
-                <button data-target="modern-map-section">現代地理分佈</button>
-                <button data-target="history-map-section">歷史演化流變</button>
-                <button data-target="system-section">書寫系統分類</button>
-                <button data-target="phonetics-section">語音學基礎</button>
-                <button data-target="learning-section">互動練習</button>
+                <a href="#home">首頁</a>
+                <a href="#course">系統課程</a>
+                <a href="#scripts">文字圖鑑</a>
+                <a href="#families">語系探索</a>
+                <a href="#history">歷史地圖</a>
+                <a href="#geography">地理分布</a>
+                <a href="#practice">互動練習</a>
+            </div>
+            <div class="nav-tools">
+                <button type="button" id="open-search" aria-label="搜尋課程與文字" title="搜尋課程與文字（/）"><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></svg></button>
+                <a href="#notebook" aria-label="我的筆記" title="我的筆記"><svg width="20" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z"/></svg></a>
+                <button id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="選單"><svg width="22" height="22" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
             </div>
         </div>
     </nav>
-
-    <main id="main-content">
-        <!-- 模組一：首頁概念導引 -->
+    <dialog id="search-panel" aria-label="站內搜尋">
+        <form method="dialog"><label for="atlas-query">搜尋圖鑑與教材</label><button aria-label="關閉搜尋">×</button></form>
+        <input id="atlas-query" type="search" placeholder="例如：同源詞、阿拉伯、Hangul" autocomplete="off">
+        <div id="search-results" aria-live="polite"></div>
+    </dialog>
+    <main id="main-content" tabindex="-1">
         <section id="home-section" class="module-section active">
-            <div class="content-wrapper home-wrapper">
-                <header class="hero">
-                    <p class="eyebrow">WORLD WRITING SYSTEMS</p>
-                    <h1>一張地圖，讀懂語言如何成為文字</h1>
-                    <p class="hero-lead">從「語言、文字、正字法」三個不同層次出發，探索文字如何記錄聲音與意義，又如何沿著歷史與地理傳播。</p>
-                    <button class="primary-action" data-go-to="system-section">開始認識書寫系統</button>
-                </header>
-                <section class="concept-strip" aria-label="核心概念">
-                    <article><span>01</span><h2>語言 Language</h2><p>人類使用的溝通系統，例如法語、泰語、韓語；語言不等於文字。</p></article>
-                    <article><span>02</span><h2>文字 Script</h2><p>可重複使用的符號集合，例如拉丁字母、泰文、漢字與 Hangul。</p></article>
-                    <article><span>03</span><h2>正字法 Orthography</h2><p>某種語言實際採用文字的規則；同一文字可以服務許多語言。</p></article>
-                </section>
-                <section class="home-grid">
-                    <button data-go-to="modern-map-section"><strong>現代地理分布</strong><span>從國家進入語言與正字法案例</span></button>
-                    <button data-go-to="history-map-section"><strong>6 條歷史傳播路徑</strong><span>區分文字傳承、借用改造與文化影響</span></button>
-                    <button data-go-to="system-section"><strong>書寫原理分類</strong><span>比較 alphabet、abjad、abugida 等類型</span></button>
-                    <button data-go-to="phonetics-section"><strong>語音學工具箱</strong><span>理解文字所記錄的聲音單位</span></button>
-                    <button data-go-to="learning-section"><strong>字母、單字與五題挑戰</strong><span>探索泰文 44 個輔音、越南文 29 個字母，並保存本機進度</span></button>
-                </section>
+            <header class="frontispiece">
+                <div class="folio-image"></div>
+                <div class="wrap hero-inner">
+                    <div class="hero-copy">
+                        <p class="kicker">ATLAS OF WRITING SYSTEMS</p>
+                        <h1>文字與語言的流變</h1>
+                        <p>「清、晴、情」為什麼都有一個「青」？從字形的構造、文字的傳播，到語音改變的規律，循著線索讀懂語言的歷史。</p>
+                        <div class="actions"><a id="begin" class="btn gold" href="#lesson/language-script">開始第一課</a><a class="btn ghost" href="#scripts">探索文字圖鑑</a></div>
+                    </div>
+                    <a href="#objects/blue" class="folio-caption"><span>《藍色古蘭經》殘葉</span><small>9 世紀後半至 10 世紀中葉 · 大都會藝術博物館</small></a>
+                </div>
+            </header>
+            <div class="wrap home-body">
+                <div class="section-line"><h2>學習路徑</h2><span id="path-progress"></span><a href="#course">全部課程</a></div>
+                <div id="unit-cards" class="unit-cards"></div>
+                <div class="section-line"><h2>從館藏讀文字</h2><a href="#objects/tablet">細看習字泥板</a></div>
+                <div id="object-cards" class="object-cards"></div>
+                <div class="section-line"><h2>研究工具</h2></div>
+                <div class="tool-links">
+                    <a href="#families"><b>語系分支比較</b>查找兩種語言的共同分類</a>
+                    <a href="#history"><b>文字傳播地圖</b>10 條路線，34 個歷史片段</a>
+                    <a href="#geography"><b>地區語言名錄</b>從地圖查詢各地收錄的語言</a>
+                    <a href="#system"><b>字形對照表</b>逐列比對不同傳統中的符號</a>
+                    <a href="#phonetics"><b>語音學基礎</b>理解音標、發音與聲調</a>
+                    <a href="#practice"><b>四語互動練習</b>泰文、越南文、日文與韓文</a>
+                </div>
             </div>
         </section>
-
-        <!-- 模組二：現代地理分佈 (svgMap) -->
-        <section id="modern-map-section" class="module-section">
-            <div id="svg-map-container" style="width: 100%; height: 100%;"></div>
-        </section>
-
+        <section id="study-section" class="module-section"><div class="wrap page-pad" id="study"></div></section>
+        <section id="families-section" class="module-section"><div class="wrap page-pad" id="family-root"></div></section>
+        <section id="modern-map-section" class="module-section"><div id="geo-root"></div></section>
         <!-- 模組三：歷史演化流變 (Leaflet 滾動敘事) -->
         <section id="history-map-section" class="module-section">
             <div id="leaflet-map-container" aria-label="文字歷史互動地圖"></div>
             <div id="story-container">
                 <!-- 滾動敘事內容將由 JS 注入 -->
             </div>
-            <button id="history-back-btn" type="button">← 返回路線選單</button>
+            <a id="history-back-btn" href="#history">路線目錄</a>
         </section>
 
         <!-- 模組四：書寫系統分類 (靜態表格與發音) -->
         <section id="system-section" class="module-section">
             <div class="content-wrapper">
                 <header class="section-intro">
-                    <p class="eyebrow">TYPOLOGY → SCRIPT → ORTHOGRAPHY</p>
-                    <h1>先分清層次，再比較書寫系統</h1>
-                    <p>上層按「符號主要記錄什麼」分類；下層則展示特定語言如何混合或使用一種以上的文字。</p>
+                    <p class="kicker">COMPARATIVE TABLES</p>
+                    <h1 class="page-title">字形對照表</h1>
+                    <p>每一列只對照指定的字形、音值或歷史關係，不代表所有欄位依序演變。點選可發音的字形會使用裝置的現代讀法，並非古音重建。</p>
+                    <a class="btn" href="#scripts">瀏覽六類書寫原理與案例</a>
                 </header>
-                <p class="nav-label">書寫原理（Typology）</p>
+                <p class="nav-label">比較字母與附標</p>
                 <nav id="system-sub-nav" class="system-nav" aria-label="書寫原理">
                     <button class="sys-btn active" data-system="alphabet">全音素文字</button>
                     <button class="sys-btn" data-system="abjad">輔音音素文字</button>
@@ -99,6 +103,7 @@
                 </nav>
                 <div id="description-container"></div>
                 <div id="table-container"></div>
+                <details class="refs" id="table-sources" hidden><summary>對照表的資料來源</summary><ul class="bibliography"></ul></details>
             </div>
         </section>
 
@@ -193,9 +198,9 @@
         <section id="learning-section" class="module-section">
             <div class="content-wrapper learning-wrapper">
                 <header class="section-intro learning-intro">
-                    <p class="eyebrow">DISCOVER · TRACE · LISTEN · REVIEW</p>
-                    <h1>從字母、聲音到第一批生活單字</h1>
-                    <p>完整瀏覽泰文 44 個輔音與越南文 29 個字母，配合字形描摹、裝置發音、五題挑戰和本機學習紀錄。不同語言各自保留自己的結構，不硬套同一種拼讀規則。</p>
+                    <p class="kicker">PRACTICE STUDIO</p>
+                    <h1 class="page-title">字形與發音練習</h1>
+                    <p>泰文 44 個輔音、越南文 29 個字母與 6 種聲調形式、日文兩套基本假名、韓文 24 個基本字母。選字聆聽、沿輪廓描摹，或進入五題挑戰。</p>
                 </header>
 
                 <section class="learning-progress" aria-labelledby="learning-progress-title">
@@ -287,7 +292,7 @@
                 <div id="quiz-view" class="learning-view" role="tabpanel" hidden>
                     <div class="feature-explainer quiz-explainer">
                         <strong>每回五題，立即複習字母</strong>
-                        <p>題目從目前字母庫隨機產生；有些題目會先播放例詞，再請你選出正在練習的字母。答題紀錄只保存在目前瀏覽器。</p>
+                        <p>依提示選出對應字形；聽力題也可切換文字提示。答題紀錄只保存在目前瀏覽器。</p>
                     </div>
                     <div id="quiz-language-tabs" class="practice-language-tabs" aria-label="選擇測驗語言"></div>
                     <article class="quiz-card">
@@ -323,13 +328,18 @@
     </main>
 
     <!-- 彈出視窗 (Modal) 結構 -->
-    <div id="detail-modal" class="modal-hidden">
+    <div id="detail-modal" class="modal-hidden" role="dialog" aria-modal="true" aria-label="地區特寫">
         <div class="modal-content">
             <button id="close-modal" type="button" aria-label="關閉詳細資料">&times;</button>
             <div id="modal-body"></div>
         </div>
     </div>
     
+    <footer id="colophon"><div class="wrap"><span>世界文字圖鑑</span><a href="#system">字形對照表</a><a href="#phonetics">語音學基礎</a><a href="#notebook">我的筆記</a><a href="#sources">資料來源與範圍</a></div></footer>
+    <script src="assets/leaflet.js"></script>
+    <script src="js/families.js"></script>
+    <script src="js/geography.js"></script>
+    <script src="js/atlas.js"></script>
     <script src="js/app.js"></script>
 </body>
 </html>
