@@ -1,8 +1,11 @@
 {
   "language": "法語 (Français)",
-  "intro": "法語屬印歐語系羅曼語族，自通俗拉丁文演變而來。其書寫系統採用26個標準拉丁字母，並附加五種變音符號（尖音符、重音符、長音符、分音符、軟音符）以及兩種連字（œ, æ）。這些附加符號除標示母音開口度與鼻化音外，亦具有區分同音異義詞及保留歷史語源字根的功能。",
+  "intro": "法語由口語拉丁語演變而來，屬印歐語系的羅曼語族。法語使用拉丁字母，但附加符號的作用不只一種。比較 ou（或）和 où（哪裡）：兩者都念 /u/，符號幫你辨認詞義。再看 français（法語）裡的 ç：在 a 前面，c 加上這個符號就讀 /s/ 而不是 /k/。下表先列字母名稱，再列部分附加符號和合字。",
   "region": "法國及其海外領地、加拿大魁北克、比利時、瑞士及部分非洲國家",
-  "population": "約三億人（含第一與第二語言使用者）",
+  "sources": [
+    { "label": "Alloprof：ou 與 où", "url": "https://www.alloprof.qc.ca/fr/eleves/bv/francais/les-homophones-ou-ou-primaire-f1766" },
+    { "label": "Alloprof：ç 的用法", "url": "https://www.alloprof.qc.ca/fr/eleves/bv/francais/la-cedille-f1008" }
+  ],
   "engineCode": "fr-FR",
   "alphabet": [
     { "char": "A", "name": "a" },
@@ -36,6 +39,7 @@
     { "char": "ç", "name": "c cédille" },
     { "char": "â", "name": "a accent circonflexe" },
     { "char": "ô", "name": "o accent circonflexe" },
-    { "char": "œ", "name": "e dans l'o" }
+    { "char": "ù", "name": "u accent grave" },
+    { "char": "œ", "name": "o et e liés" }
   ]
 }

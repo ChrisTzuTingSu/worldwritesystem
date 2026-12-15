@@ -1,6 +1,6 @@
 {
-  "version": "1.0",
-  "methodNote": "本頁呈現的是文字（script）的傳承、借用與創制，不是語言的親緣樹。地圖位置為說明用的代表地點；年代與路線均為概略，實際傳播常包含更多中間階段。",
+  "version": "2.0",
+  "methodNote": "這些路線追蹤文字的傳承、借用、創制與解讀，不代表語言的親緣。底圖是現代地理參照，標記是代表地點；連線省略部分中間階段。地圖中的現代字形、地名與學術轉寫用來辨識材料，不是古代原件的摹本。",
   "relationTypes": {
     "descent": "文字傳承／字形譜系",
     "adaptation": "借用後改造",
@@ -132,7 +132,7 @@
           ]
         },
         {
-          "period": "古代晚期以前後",
+          "period": "古代晚期前後",
           "title": "希伯來與敘利亞傳統",
           "body": "方體希伯來文字與亞蘭文字傳統相關；敘利亞文則用於敘利亞語及其他若干語言。兩者後來都發展出標示元音或誦讀資訊的附加符號。",
           "relation": "同源分支，不是現代字形彼此衍生",
@@ -205,7 +205,7 @@
           "relation": "跨區傳播；中間階段省略",
           "map": { "center": [16, 94], "zoom": 4 },
           "layers": [
-            { "type": "node", "lat": 12, "lng": 79.5, "chars": "𑀓 → க", "label": "South Indian traditions" },
+            { "type": "node", "lat": 12, "lng": 79.5, "chars": "南印度", "label": "婆羅米系多種傳統" },
             { "type": "node", "lat": 13, "lng": 104, "chars": "កខគឃ", "label": "Khmer｜高棉" },
             { "type": "arrow", "start": [12, 79.5], "end": [13, 104], "relation": "descent" },
             { "type": "node", "lat": 15.5, "lng": 101, "chars": "กขคฆ", "label": "Thai｜泰文" },
@@ -220,20 +220,23 @@
       "summary": "漢字被不同語言借用；日文假名由漢字材料發展，Hangul 則不是漢字字形的後代。",
       "category": "borrowing, adaptation, invention",
       "color": "#2d7f68",
-      "origin": { "lat": 34, "lng": 108 },
+      "origin": { "lat": 36.13, "lng": 114.32 },
       "sources": [
+        { "label": "聯合國教科文組織｜安陽殷墟與晚商甲骨文", "url": "https://whc.unesco.org/en/list/1114" },
+        { "label": "哥倫比亞大學｜1446 年《訓民正音》鄭麟趾後序節譯", "url": "https://afe.easia.columbia.edu/main_pop/ps/ps_korea-alphabet.htm" },
+        { "label": "韓國國立國語院｜現代韓文的 24 個基本字母", "url": "https://www.korean.go.kr/eng_hangeul/principle/001.html" },
         { "label": "Unicode Chapter 18：East Asia", "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-18/" },
         { "label": "Unicode Chapter 6：Logosyllabaries", "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-6/" }
       ],
       "steps": [
         {
-          "period": "前2千紀已有早期材料",
+          "period": "晚商，約前 13 至前 11 世紀",
           "title": "漢字：延續發展的語素音節文字",
-          "body": "漢字主要以字記錄語素，字也通常對應音節。從早期材料到今日，字形、字彙、書體與使用規則都持續變化，因此不能把現代字形直接等同於最早形態。",
+          "body": "安陽殷墟出土的甲骨卜辭，顯示晚商已有成熟的書寫系統。這是現存的早期證據，不是漢字誕生時間的精確紀錄。漢字主要以字記錄語素，字也通常對應音節；要理解古代讀音，仍須結合當時的用字和其他音韻材料。",
           "relation": "東亞重要文字傳統",
-          "map": { "center": [34, 108], "zoom": 5 },
+          "map": { "center": [36.13, 114.32], "zoom": 5 },
           "layers": [
-            { "type": "node", "lat": 34, "lng": 108, "chars": "天地玄黃", "label": "Han｜漢字" }
+            { "type": "node", "lat": 36.13, "lng": 114.32, "chars": "殷墟", "label": "安陽｜晚商甲骨卜辭" }
           ]
         },
         {
@@ -251,9 +254,9 @@
           ]
         },
         {
-          "period": "15世紀創制",
+          "period": "1443 年創制，1446 年公布",
           "title": "Hangul：文化圈內的獨立字母設計",
-          "body": "Hangul 在朝鮮王朝世宗時期為韓語創制。其 jamo 組合成音節方塊，視覺上能與漢字並排，但 Unicode 明確指出 jamo 的形狀並非直接受到漢字字形影響。",
+          "body": "朝鮮王朝世宗時期創制的《訓民正音》原有 28 個字母。今天常說的 24 個基本字母，是現代韓文的另一個清點範圍。看 한：ㅎ、ㅏ、ㄴ 排進一個音節方塊，仍可逐一辨識。能與漢字並排不等於字母由漢字拆出。",
           "relation": "文化環境相關；不是漢字字形後代",
           "map": { "center": [36, 120], "zoom": 4 },
           "layers": [
@@ -304,6 +307,240 @@
           "map": { "center": [10, -10.5], "zoom": 5 },
           "layers": [
             { "type": "node", "lat": 10, "lng": -10.5, "chars": "ߊߓߕߞ", "label": "N’Ko｜恩科" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cuneiform",
+      "title": "一塊泥板，能寫幾種語言？",
+      "summary": "從穀物帳、書吏習字到外交書信，看同一個「王」字符如何在不同語言中換讀音。",
+      "category": "cuneiform · multilingual writing",
+      "color": "#88503c",
+      "origin": { "lat": 31.32, "lng": 45.64 },
+      "sources": [
+        { "label": "大都會藝術博物館｜烏魯克地區的穀物帳泥板", "url": "https://www.metmuseum.org/art/collection/search/327385" },
+        { "label": "大都會藝術博物館｜古巴比倫書吏的練習泥板", "url": "https://www.metmuseum.org/art/collection/search/321878" },
+        { "label": "賓州大學博物館 ORACC｜蘇美語 lugal 詞條與古代雙語詞表", "url": "https://oracc.museum.upenn.edu/epsd2/sux/o0033341" },
+        { "label": "德州大學奧斯汀分校｜赫梯語課文，第 3.2 節的 LUGAL 例句", "url": "https://lrc.la.utexas.edu/eieol/hitol/10" },
+        { "label": "芝加哥大學｜赫梯語詞典與安納托利亞泥板", "url": "https://isac.uchicago.edu/research-projects/chicago-hittite-dictionary" },
+        { "label": "大都會藝術博物館｜阿瑪納書信與亞述王的禮物", "url": "https://www.metmuseum.org/essays/the-amarna-letters" }
+      ],
+      "steps": [
+        {
+          "period": "約前 3300 至前 2900 年",
+          "title": "烏魯克：看得出數量，讀得出整句話嗎？",
+          "body": "先看一筆穀物帳。泥板上有貨品符號和數字，足以推測分配了什麼、分配多少，卻未必寫出「誰給了誰」的完整語法。這類早期記錄常稱為原始楔形文字。辨識出商品，不等於能確定書吏當時逐字怎麼念。",
+          "relation": "證據的界線：記事與記錄語句",
+          "map": { "center": [31.32, 45.64], "zoom": 5 },
+          "layers": [
+            { "type": "node", "lat": 31.32, "lng": 45.64, "chars": "Uruk", "label": "烏魯克｜穀物帳" }
+          ]
+        },
+        {
+          "period": "約前 20 至前 16 世紀",
+          "title": "學寫「王」：記住符號，還要選對讀音",
+          "body": "古巴比倫時期的圓形習字泥板，有的由老師在一面示範，學生在另一面練習。楔形符號可以寫詞，也可以記音節。以表示「王」的符號為例，蘇美語讀 lugal；古代詞表把它和阿卡德語 šarrum 對列。地圖上的大寫 LUGAL 是學者的轉寫，不是泥板上的拉丁字母。",
+          "relation": "同一詞符，跨語言換讀",
+          "map": { "center": [32.54, 44.42], "zoom": 5 },
+          "layers": [
+            { "type": "node", "lat": 32.54, "lng": 44.42, "chars": "LUGAL", "label": "巴比倫地區｜書吏教育" }
+          ]
+        },
+        {
+          "period": "前 2 千紀的安納托利亞",
+          "title": "赫梯書吏：在詞符後補上語法線索",
+          "body": "赫梯語屬印歐語系，卻也能用 LUGAL 寫「王」。在德州大學教材的例句中，LUGAL-us 表示「王」是主詞，LUGAL-un 則表示「王」是受詞。遮住末尾，兩種寫法就難以區分。借來的是詞符，接在後面的音節符號仍能顯示赫梯語自己的格變化。",
+          "relation": "借用詞符，補寫本地語法",
+          "map": { "center": [39.91, 34.62], "zoom": 5 },
+          "layers": [
+            { "type": "node", "lat": 40.02, "lng": 34.62, "chars": "-us / -un", "label": "哈圖沙｜赫梯語" }
+          ]
+        },
+        {
+          "period": "前 14 世紀",
+          "title": "阿瑪納：在埃及出土，卻不一定寫埃及語",
+          "body": "亞述王寫給埃及國王的泥板信，提到戰車、兩匹馬與一塊雕琢過的青金石。這批在阿瑪納發現的外交文書多用阿卡德語，以楔形文字書寫。試把三欄分開：出土地是埃及，語言是阿卡德語，文字是楔形文字。圖上點線只表示通信關係。",
+          "relation": "外交往來，不是字形譜系",
+          "map": { "center": [31.31, 37.24], "zoom": 4.25 },
+          "layers": [
+            { "type": "node", "lat": 35.46, "lng": 43.26, "chars": "Aššur", "label": "亞述" },
+            { "type": "node", "lat": 27.65, "lng": 30.9, "chars": "Amarna", "label": "埃及" },
+            { "type": "arrow", "start": [35.46, 43.26], "end": [27.65, 30.9], "relation": "context" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "egypt",
+      "title": "羅塞塔石碑：讀出圖像裡的聲音",
+      "summary": "一個房屋符號可以表詞、表音，也可以提示意義。沿著王名圈，檢驗每一種讀法。",
+      "category": "egyptian scripts · decipherment",
+      "color": "#8b6120",
+      "origin": { "lat": 25.72, "lng": 32.61 },
+      "sources": [
+        { "label": "芝加哥大學《Visible Language》｜埃及聖書體，房屋符號的三種用法", "url": "https://oi-idb-static.uchicago.edu/multimedia/81/OIMP%2032%20-%20Woods%2C%20Chris%20-%20Visible%20Language.pdf#page=149" },
+        { "label": "哈佛大學 Digital Giza｜埃及文字的讀法與方向", "url": "https://giza.fas.harvard.edu/lessons/ancient-egyptian-writing/" },
+        { "label": "布魯克林博物館｜以民書體寫在陶片上的祈願", "url": "https://opencollection.brooklynmuseum.org/objects/4180" },
+        { "label": "大英博物館《解讀古埃及》｜石碑、王名圈與解讀過程", "url": "https://www.britishmuseum.org/sites/default/files/2022-10/Hieroglyphs_unlocking_ancient_Egypt_large_print_guide_The_British_Museum.pdf#page=22" }
+      ],
+      "steps": [
+        {
+          "period": "古埃及的聖書體傳統",
+          "title": "圖像像一間房，讀法卻不只一種",
+          "body": "看房屋平面圖形的符號 𓉐。它可以直接寫「房屋」這個詞，也可以只借它的子音組合 pr 來寫別的詞；放在某些建築名稱之後，又能提示「這是一類建物」，不另讀出。判斷時要看前後符號和位置，不能只看圖像猜意思。",
+          "relation": "同一符號：詞符、音符或限定符",
+          "map": { "center": [25.72, 32.61], "zoom": 5 },
+          "layers": [
+            { "type": "node", "lat": 25.72, "lng": 32.61, "chars": "pr", "label": "底比斯地區｜子音轉寫" }
+          ]
+        },
+        {
+          "period": "約前 7 世紀起",
+          "title": "民書體：換一種筆法，能逐字對回去嗎？",
+          "body": "石刻常見圖像清楚的聖書體，墨書另有僧侶體與後來的民書體。布魯克林博物館藏有一件據傳來自底比斯的陶片，寫的是向阿蒙神祈求恢復視力。民書體省筆、連寫，有些寫法已難與聖書體一一對應。這是書寫傳統的差別，並非每換一種字體就換一種語言。",
+          "relation": "書體分化與用途差異",
+          "map": { "center": [26, 32.6], "zoom": 6 },
+          "layers": [
+            { "type": "node", "lat": 25.72, "lng": 32.61, "chars": "Demotic", "label": "底比斯地區｜民書體" }
+          ]
+        },
+        {
+          "period": "前 196 年立令，1799 年發現石碑",
+          "title": "同一份法令，三種文字、兩種語言",
+          "body": "祭司在孟斐斯頒布歌頌托勒密五世的法令。後來在拉希德（羅塞塔）發現的殘碑上，有聖書體和民書體書寫的埃及語，以及用希臘字母寫的古希臘語。已知的希臘語版本提供人名與內容線索，但各版本不是逐字對照表。先數書寫方式，再數語言，答案就不同。",
+          "relation": "平行文本：頒令地與出土地不同",
+          "map": { "center": [30.62, 30.83], "zoom": 6.5 },
+          "layers": [
+            { "type": "node", "lat": 31.41, "lng": 30.42, "chars": "Rashid", "label": "拉希德｜發現地" },
+            { "type": "node", "lat": 29.85, "lng": 31.25, "chars": "Memphis", "label": "孟斐斯｜頒令地" }
+          ]
+        },
+        {
+          "period": "1810 年代至 1822 年",
+          "title": "比較兩個王名，怎樣排除錯讀？",
+          "body": "托馬斯・楊曾把托勒密王名圈中的獅形符號讀成一串音。商博良拿其他銘文中克麗奧佩脫拉的王名來比，發現相同符號所在的位置都需要 l。接著，他利用科普特語等線索，檢驗更早埃及王名中的讀法。1822 年的突破，關鍵就在於假說也能解釋另一份材料。",
+          "relation": "用其他銘文交叉驗證",
+          "map": { "center": [48.86, 2.35], "zoom": 4 },
+          "layers": [
+            { "type": "node", "lat": 48.86, "lng": 2.35, "chars": "l", "label": "巴黎｜王名對讀" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vietnam",
+      "title": "越南：漢文、字喃與國語字的交會",
+      "summary": "把進士碑、越語詩、傳教辭典和報紙放在一起，觀察不同文字如何長期並用，又如何分工。",
+      "category": "vietnam · changing orthographies",
+      "color": "#086e68",
+      "origin": { "lat": 21.03, "lng": 105.84 },
+      "sources": [
+        { "label": "聯合國教科文組織｜河內文廟進士題名碑登錄資料", "url": "https://media.unesco.org/sites/default/files/webform/mow001/vietnam_stone_stele_records_royal_examinations_le_mac_dynasties.pdf#page=3" },
+        { "label": "耶魯大學東南亞研究中心｜文言漢文與字喃詩歌的分工", "url": "https://cseas.yale.edu/sites/default/files/files/JPhan.pdf" },
+        { "label": "波士頓學院｜字喃 trăm 的構字與早期越語羅馬化", "url": "https://jesuitsourcesdigital.bc.edu/jeq_2025v1n2_p313/" },
+        { "label": "越南字喃保存會｜《金雲翹傳》六種版本對讀", "url": "https://www.nomfoundation.org/nom-project/Tale-of-Kieu?uiLang=en" },
+        { "label": "峴港市政府｜會安、清占與早期國語字", "url": "https://cttdt.danangportal.gov.vn/vi/web/dng/w/hoi-an-thanh-chiem-cai-noi-ra-doi-chu-quoc-ngu-i" },
+        { "label": "越南國家數位文化資料庫｜《嘉定報》", "url": "https://cdt.gov.vn/data/gia-dinh-bao" },
+        { "label": "美國國會圖書館｜1865 年《嘉定報》原件影像", "url": "https://guides.loc.gov/southeast-asian-serials/?loclr=blogint" }
+      ],
+      "steps": [
+        {
+          "period": "1484 年起立碑",
+          "title": "河內文廟：漢字寫的是哪一種語言？",
+          "body": "河內文廟的進士題名碑記下科舉及第者的姓名與考試資訊。當時的正式文書常用文言漢文，讀書人可以按漢越音誦讀。這裡要分清楚三件事：石碑刻的是漢字，文章遵循漢文的語法，讀者卻不必按當時中國某地的口語來念。",
+          "relation": "書面語、讀音與日常口語",
+          "map": { "center": [21.03, 105.84], "zoom": 5 },
+          "layers": [
+            { "type": "node", "lat": 21.03, "lng": 105.84, "chars": "漢文", "label": "河內｜文廟" }
+          ]
+        },
+        {
+          "period": "15 至 19 世紀的文學傳統",
+          "title": "字喃：借漢字材料寫越語",
+          "body": "越語詞 trăm「百」可以用字喃書寫：一部分提示意義，另一部分提示讀音。也有些字直接沿用既有漢字。阮攸的《金雲翹傳》取材自漢文小說，寫成的卻是越語長詩。地圖標示保存有 1866 年版本的河靜地區；這不是字喃的起源地。",
+          "relation": "借用字形與構字原理",
+          "map": { "center": [18.61, 105.76], "zoom": 5 },
+          "layers": [
+            { "type": "node", "lat": 18.61, "lng": 105.76, "chars": "trăm", "label": "河靜｜字喃讀音轉寫" }
+          ]
+        },
+        {
+          "period": "17 世紀，與字喃並行",
+          "title": "傳教辭典：新拼法不是一天發明的",
+          "body": "在會安、清占等地，傳教士為記下越語的人名、地名和讀音，逐漸發展拉丁字母拼法。1651 年，羅德出版越南語、葡萄牙語、拉丁語辭典，曾參考前人編寫的材料。看現代國語字 ắ：短弧把 a 變成另一個母音字母 ă，上面的銳音符才標示聲調。",
+          "relation": "拉丁字母改造，並非字喃變形",
+          "map": { "center": [15.89, 108.31], "zoom": 5 },
+          "layers": [
+            { "type": "node", "lat": 15.89, "lng": 108.31, "chars": "a ă ắ", "label": "會安一帶｜現代拼法示例" }
+          ]
+        },
+        {
+          "period": "1865 年至 20 世紀初",
+          "title": "把報紙和木刻本排在同一條時間線上",
+          "body": "1865 年，西貢的《嘉定報》已經使用國語字。隔年仍有字喃木刻版《金雲翹傳》問世。兩件出版品只差一年，足以推翻「新文字一出現，舊文字立刻消失」的想像。國語字後來逐漸成為主流；若要解釋變化，還得追查出版、教育與讀者群。",
+          "relation": "先並用，再改變使用範圍",
+          "map": { "center": [14.55, 106.32], "zoom": 4.5 },
+          "layers": [
+            { "type": "node", "lat": 18.61, "lng": 105.76, "chars": "1866", "label": "河靜｜字喃本" },
+            { "type": "node", "lat": 10.78, "lng": 106.7, "chars": "1865", "label": "西貢｜《嘉定報》" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maya",
+      "title": "馬雅文字：從一串日期到王朝史",
+      "summary": "地名、日期、音節和器物殘留各能回答什麼？用四組材料練習檢驗古文字的解讀。",
+      "category": "maya · reading inscriptions",
+      "color": "#73478c",
+      "origin": { "lat": 15.27, "lng": -89.04 },
+      "sources": [
+        { "label": "史密森尼美洲印第安人國家博物館｜互動對讀馬雅曆法銘文", "url": "https://maya.nmai.si.edu/calendar/reading-calendar-glyphs" },
+        { "label": "史密森尼美洲印第安人國家博物館｜基里瓜 C 碑的立碑年代與創世日期", "url": "https://maya.nmai.si.edu/gallery/quirigua?height=600&iframe=true&width=1000" },
+        { "label": "杜蘭大學｜從蘭達的記錄到音節解讀", "url": "https://exhibits.tulane.edu/exhibit/the-decipherment-of-mesoamerican-writing/later-developments/" },
+        { "label": "哈佛大學皮博迪博物館｜黑石城碑刻與王朝史", "url": "https://peabody.harvard.edu/piedras-negras" },
+        { "label": "《American Antiquity》｜里奧阿蘇爾陶器中的可可殘留物", "url": "https://www.cambridge.org/core/journals/american-antiquity/article/abs/cacao-residues-in-ancient-maya-vessels-from-rio-azul-guatemala/941ABB5996FA30C84EAED017E010B738" }
+      ],
+      "steps": [
+        {
+          "period": "西元 775 年立碑",
+          "title": "基里瓜 C 碑：碑上的日期一定是立碑日嗎？",
+          "body": "瓜地馬拉基里瓜的 C 碑立於 775 年，卻記述了遠早於立碑的創世時間。地圖上的 13.0.0.0.0 是研究者用數字轉寫的長紀曆日期，不是碑上原來的字形。先分開「物件何時製成」與「文中談哪一天」，再看周圍的字塊究竟在敘述什麼。",
+          "relation": "器物年代與敘事年代",
+          "map": { "center": [15.27, -89.04], "zoom": 5.5 },
+          "layers": [
+            { "type": "node", "lat": 15.27, "lng": -89.04, "chars": "13.0.0.0.0", "label": "基里瓜｜C 碑" }
+          ]
+        },
+        {
+          "period": "16 世紀記錄，1950 年代重新解讀",
+          "title": "一張「字母表」也可能記下了音節",
+          "body": "蘭達在猶加敦留下的記錄，曾被當作一張字母對照表。克諾羅佐夫改問：如果有些符號記的是整個音節呢？他把這些記錄與《德勒斯登抄本》、現代馬雅語族的詞彙對讀，嘗試辨識「狗」「火雞」等詞。馬雅文字既有表詞符號，也有記音節的符號。",
+          "relation": "先檢驗符號記錄的單位",
+          "map": { "center": [20.6, -89], "zoom": 5 },
+          "layers": [
+            { "type": "node", "lat": 20.6, "lng": -89, "chars": "Yucatán", "label": "猶加敦半島｜早期記錄" }
+          ]
+        },
+        {
+          "period": "1960 年發表研究",
+          "title": "黑石城：重複的日期組合暗示了什麼？",
+          "body": "普羅斯庫里亞科夫比較黑石城不同石碑上的日期排列，發現碑群的時間分布能對應一代代統治者的生涯。這讓「碑文記錄王朝史」成為可以檢驗的解釋。即使還不能逐字念出所有銘文，也能先從紀念碑的位置、分組與日期提出假說。",
+          "relation": "用多座石碑驗證歷史敘事",
+          "map": { "center": [17.18, -91.26], "zoom": 5.5 },
+          "layers": [
+            { "type": "node", "lat": 17.18, "lng": -91.26, "chars": "Piedras Negras", "label": "黑石城｜王朝碑群" }
+          ]
+        },
+        {
+          "period": "1990 年發表研究",
+          "title": "里奧阿蘇爾：罐中的殘留物也能幫忙讀字",
+          "body": "有件陶器的銘文被解讀為含有「可可」一詞。研究者在包含這件陶器的樣本中檢出可可鹼與咖啡因，支持器內曾裝過可可製品的判斷。化學分析和文字解讀是兩條不同的證據；前者能支持內容物的推論，卻無法單獨證明每個符號的精確讀音。",
+          "relation": "文字與考古證據交叉驗證",
+          "map": { "center": [17.78, -89.28], "zoom": 5.5 },
+          "layers": [
+            { "type": "node", "lat": 17.78, "lng": -89.28, "chars": "Río Azul", "label": "里奧阿蘇爾｜陶器銘文" }
           ]
         }
       ]

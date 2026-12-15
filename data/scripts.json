@@ -1,0 +1,943 @@
+{
+  "scripts": [
+    {
+      "id": "latin",
+      "name": "拉丁字母",
+      "english": "Latin",
+      "sample": "a ă ắ",
+      "type": "全音素文字",
+      "region": "歐洲",
+      "period": "約西元前 7 世紀起",
+      "direction": "左至右",
+      "languages": "拉丁語、法語、越南語等",
+      "unit": "輔音與母音分別有字母；一個音也可能寫成幾個字母。",
+      "history": "義大利半島的書寫者經由伊特拉斯坎文字接觸西部希臘字母，羅馬人再按拉丁語的需要選用、改造。後來不同社群沿用拉丁字母，又各自增添新字母或符號。",
+      "analysis": "看越南語：a 上加短音符成為另一個母音字母 ă；再加銳音符成 ắ，標出 sắc 調。比較 tăm（牙籤）和 tắm（洗澡），兩字的聲調和詞義都不同。",
+      "caution": "不能拿英語的 26 個字母當作拉丁文字的全部，也不能把兩層附標都解作重音。",
+      "related": [
+        "greek",
+        "cyrillic",
+        "thai"
+      ],
+      "sources": [
+        {
+          "label": "Unicode 17 §7.1 Latin",
+          "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-7/#G4321"
+        },
+        {
+          "label": "Unicode 17 §8.6 Old Italic",
+          "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-8/#G27379"
+        }
+      ]
+    },
+    {
+      "id": "greek",
+      "name": "希臘字母",
+      "english": "Greek",
+      "sample": "Σ σ ς",
+      "type": "全音素文字",
+      "region": "歐洲",
+      "period": "西元前 8 世紀已有銘文",
+      "direction": "現代左至右；早期方向不一",
+      "languages": "古希臘語、現代希臘語",
+      "unit": "有獨立的母音字母和輔音字母，大小寫及位置可影響字形。",
+      "history": "希臘各地採用腓尼基字母時，把部分用來寫輔音的符號改作母音字母，例如 Α。早期各地用字不盡相同；傳入義大利的是其中的西部傳統。",
+      "analysis": "同一個 sigma 有大寫 Σ 和兩個常用小寫。看 σάκος（袋子）：開頭用 σ，詞尾用 ς。兩個位置都讀作 /s/，結尾的形變在這裡沒有新增音位。",
+      "caution": "這條規則針對一般希臘文小寫拼法。數學公式使用 σ、ς 等符號時，不能直接套用詞尾規則。",
+      "related": [
+        "phoenician",
+        "latin",
+        "cyrillic"
+      ],
+      "sources": [
+        {
+          "label": "Unicode 17 §7.2 Greek",
+          "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-7/#G10832"
+        },
+        {
+          "label": "Unicode 17 §8.6 Old Italic",
+          "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-8/#G27379"
+        },
+        {
+          "label": "Unicode 17 §10.3 Phoenician",
+          "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-10/#G26686"
+        }
+      ]
+    },
+    {
+      "id": "cyrillic",
+      "name": "西里爾字母",
+      "english": "Cyrillic",
+      "sample": "Р р",
+      "type": "全音素文字",
+      "region": "歐洲",
+      "period": "9 世紀末至 10 世紀見早期材料",
+      "direction": "左至右",
+      "languages": "俄語、烏克蘭語、保加利亞語、蒙古語等",
+      "unit": "以字母表示音段，有些字母也提示鄰近輔音的性質。",
+      "history": "在斯拉夫書寫傳統中，早期西里爾文字以希臘字母為骨幹，也補入表記斯拉夫語音系的符號。近代擴用到中亞及北亞多種語言，各套正字法的字母表並不相同。",
+      "analysis": "大寫 Р、小寫 р 是同一字母。在俄語 рама（框架）中，首字母 р 對應 /r/，可和希臘 Ρ、ρ 比較。形似拉丁 P、p，卻不能照英語 p 的方式念。",
+      "caution": "看見西里爾字母只能辨認文字傳統；蒙古語也使用它，並不因此成為斯拉夫語。",
+      "related": [
+        "greek",
+        "glagolitic",
+        "latin"
+      ],
+      "sources": [
+        {
+          "label": "Unicode 17 §7.4 Cyrillic",
+          "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-7/#G10850"
+        },
+        {
+          "label": "Unicode 17 §7.5 Glagolitic",
+          "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-7/#G15862"
+        }
+      ]
+    },
+    {
+      "id": "glagolitic",
+      "name": "格拉哥里字母",
+      "english": "Glagolitic",
+      "sample": "ⰀⰁⰂ",
+      "type": "全音素文字",
+      "region": "歐洲",
+      "period": "約 862 年起",
+      "direction": "左至右",
+      "languages": "古教會斯拉夫語，後見於克羅埃西亞等地文獻",
+      "unit": "分別記錄母音與輔音，字母也能依傳統次序兼作數字符號。",
+      "history": "一般認為君士坦丁（後稱西里爾）在 9 世紀為翻譯宗教文本而設計這套字母。西里爾字母後來在許多地區取而代之，但兩者曾並存。",
+      "analysis": "從左讀，前三個字母依次可轉寫為 a、b、v。對照西里爾 А、Б、В：字母表次序相近，外形卻很不同。這是一段字母表，不是一個三音連讀的詞。",
+      "caution": "西里爾這個人名不保證同名的西里爾字母就是他親自創制；研究早期史料須區分兩套字母。",
+      "related": [
+        "cyrillic",
+        "greek",
+        "armenian"
+      ],
+      "sources": [
+        {
+          "label": "Unicode 17 §7.5 Glagolitic",
+          "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-7/#G15862"
+        },
+        {
+          "label": "Unicode 17 §7.4 Cyrillic",
+          "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-7/#G10850"
+        },
+        {
+          "label": "Unicode 字碼表｜格拉哥里字母",
+          "url": "https://www.unicode.org/charts/PDF/U2C00.pdf"
+        }
+      ]
+    },
+    {
+      "id": "armenian",
+      "name": "亞美尼亞字母",
+      "english": "Armenian",
+      "sample": "Ու ու",
+      "type": "全音素文字",
+      "region": "歐洲",
+      "period": "約 5 世紀初",
+      "direction": "左至右",
+      "languages": "古典與現代亞美尼亞語",
+      "unit": "母音、輔音各有專用字母；個別讀音用兩個字符組合表示。",
+      "history": "約 5 世紀初，梅斯羅普・馬什托茨為翻譯與教學設計亞美尼亞字母。後來各地形成不同拼寫慣例，20 世紀的正字法改革又改變了部分字母組合的地位。",
+      "analysis": "在現代東亞美尼亞語中，ու 合起來讀 /u/。句首形式 Ու 只把第一個字符 ո 改成 Ո；第二個 ւ 保持小寫。可從大小寫變化看出，單一讀音與字母組合是兩個層次。",
+      "caution": "地區欄依文字傳統作索引；高加索位於歐亞交界。傳統與改革後的字母表不一定用同一方式計數。",
+      "related": [
+        "greek",
+        "glagolitic",
+        "latin"
+      ],
+      "sources": [
+        {
+          "label": "Unicode 17 §7.6 Armenian",
+          "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-7/#G3334"
+        }
+      ]
+    },
+    {
+      "id": "phoenician",
+      "name": "腓尼基字母",
+      "english": "Phoenician",
+      "sample": "𐤀𐤁𐤂",
+      "type": "輔音文字",
+      "region": "西亞與北非",
+      "period": "約西元前 12 世紀起逐漸形成",
+      "direction": "右至左",
+      "languages": "腓尼基語、布匿語",
+      "unit": "主要以字母記下輔音，母音常靠讀者從詞彙與語境補出。",
+      "history": "地中海沿岸的商業網絡讓腓尼基字母廣泛流傳。早期不同地區的西北閃語文字相當接近，今日劃分字體的名稱與界線，未必就是當時書寫者的分類。",
+      "analysis": "從右側起讀，三個符號可轉寫為 ʾ、b、g。第一個記輔音，通常解作喉塞音；希臘人借用後將相應字母 Α 用來記母音。字母次序延續了，功能卻有改變。",
+      "caution": "轉寫 ʾ 不是漏字，也不是母音 a。後來希臘字母的音值不能直接回推成腓尼基語讀音。",
+      "related": [
+        "greek",
+        "aramaic",
+        "hebrew"
+      ],
+      "sources": [
+        {
+          "label": "Unicode 17 §10.3 Phoenician",
+          "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-10/#G26686"
+        },
+        {
+          "label": "Unicode 17 §7.2 Greek",
+          "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-7/#G10832"
+        }
+      ]
+    },
+    {
+      "id": "aramaic",
+      "name": "帝國亞蘭文字",
+      "english": "Imperial Aramaic",
+      "sample": "𐡀𐡁𐡂",
+      "type": "輔音文字",
+      "region": "西亞與北非",
+      "period": "前 8 世紀已見分化；前 6 至前 4 世紀廣用",
+      "direction": "右至左",
+      "languages": "亞蘭語，尤見於跨區行政文書",
+      "unit": "輔音是拼寫骨架，部分字母也可兼作母音提示。",
+      "history": "早期亞蘭字形從腓尼基傳統逐漸分出，阿契美尼德帝國的行政往來又擴大了使用範圍。後續地方傳統包括方體希伯來文字、納巴泰文字等。",
+      "analysis": "右起三字母是 aleph、beth、gimel，可轉寫為 ʾ、b、g。和腓尼基字母表開頭對齊，先比順序與對應，再看每個字符的線條如何改作當地慣用形。",
+      "caution": "這裡追蹤的是字母傳播；亞蘭語和腓尼基語都是西北閃語，不能用文字的借用方向替代語言的祖源分析。",
+      "related": [
+        "phoenician",
+        "hebrew",
+        "syriac",
+        "arabic"
+      ],
+      "sources": [
+        {
+          "label": "Unicode 17 §10.4 Imperial Aramaic",
+          "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-10/#G29567"
+        },
+        {
+          "label": "Unicode 17 §10.3 Phoenician",
+          "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-10/#G26686"
+        },
+        {
+          "label": "Unicode 17 §10.10 Nabataean",
+          "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-10/#G29596"
+        }
+      ]
+    },
+    {
+      "id": "hebrew",
+      "name": "方體希伯來文字",
+      "english": "Square Hebrew",
+      "sample": "מ ם",
+      "type": "輔音文字",
+      "region": "西亞與北非",
+      "period": "西元前 1 千紀後半逐步發展",
+      "direction": "右至左",
+      "languages": "希伯來語、意第緒語等",
+      "unit": "希伯來語多寫輔音骨架，部分母音以字母或附點標記。",
+      "history": "最早的希伯來語材料使用古希伯來字形，後來部分社群改採亞蘭傳統，逐漸發展出今天熟悉的方體。再往後，誦讀與教學需求促使母音附點系統發展。",
+      "analysis": "一般形 מ、詞尾形 ם 都是 mem。讀 מים（máyim，水）時，右端是 מ，左端是 ם；前後都讀 /m/。試著找出中間的 י，便能看見三個字母的位置。",
+      "caution": "詞尾變體不是另一個輔音。意第緒語也用希伯來字母，但表示母音的方式與現代希伯來語不同。",
+      "related": [
+        "aramaic",
+        "arabic",
+        "greek"
+      ],
+      "sources": [
+        {
+          "label": "Unicode 17 §9.1 Hebrew",
+          "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-9/#G6528"
+        },
+        {
+          "label": "Unicode 17 §10.3 Phoenician",
+          "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-10/#G26686"
+        }
+      ]
+    },
+    {
+      "id": "arabic",
+      "name": "阿拉伯文字",
+      "english": "Arabic",
+      "sample": "كتب",
+      "type": "輔音文字",
+      "region": "西亞與北非",
+      "period": "古代晚期逐漸形成；7 世紀後廣傳",
+      "direction": "右至左",
+      "languages": "阿拉伯語、波斯語、烏爾都語等",
+      "unit": "以輔音與長母音字母為主，短母音常由可省略的附標表示。",
+      "history": "阿拉伯文字與納巴泰的亞蘭文字傳統密切相關。抄經、行政與學術活動讓它跨區傳播，書寫波斯語等語言時也增添字母以表記當地語音。",
+      "analysis": "右起三個字母是 kāf、tāʾ、bāʾ，即 k–t–b。加上短母音，كَتَبَ 是 kataba（他寫了），كُتُب 是 kutub（書，複數）。字母上的辨字點和新增的母音符號功能不同。",
+      "caution": "省略短母音不表示口語沒有母音。讀法受句法、詞形和上下文約束，不是任意填音。",
+      "related": [
+        "aramaic",
+        "hebrew",
+        "syriac",
+        "nko"
+      ],
+      "sources": [
+        {
+          "label": "Unicode 17 §9.2 Arabic",
+          "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-9/#G20596"
+        },
+        {
+          "label": "Unicode 17 §10.10 Nabataean",
+          "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-10/#G29596"
+        },
+        {
+          "label": "大都會藝術博物館｜阿拉伯字母的起源與特徵",
+          "url": "https://www.metmuseum.org/learn/educators/curriculum-resources/art-of-the-islamic-world/unit-two/origins-and-characteristics-of-the-arabic-alphabet"
+        }
+      ]
+    },
+    {
+      "id": "syriac",
+      "name": "敘利亞文字",
+      "english": "Syriac",
+      "sample": "ܐܒܓ",
+      "type": "輔音文字",
+      "region": "西亞與北非",
+      "period": "西元 1 至 3 世紀有早期文書",
+      "direction": "右至左",
+      "languages": "古典敘利亞語及部分現代新亞蘭語",
+      "unit": "以輔音字母連寫，依傳統可另加母音符號或讀音附點。",
+      "history": "敘利亞文字從亞蘭書寫傳統發展。早期可見於碑刻與契約，後來用於大量基督教文獻；東、西方社群各自形成有特色的書體和標音方式。",
+      "analysis": "從右向左讀 ܐ、ܒ、ܓ，字母名依次為 alaph、beth、gamal。試將單寫的 ܒ 與字母列中的形狀比較：相鄰字母能否接筆，會影響線條連接的位置。",
+      "caution": "連寫不等於每個字母兩側都必須相接。地名「敘利亞」也不能直接推定當地今天主要使用哪種字母。",
+      "related": [
+        "aramaic",
+        "arabic",
+        "hebrew"
+      ],
+      "sources": [
+        {
+          "label": "Unicode 17 §9.3 Syriac",
+          "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-9/#G13005"
+        },
+        {
+          "label": "Gorgias 敘利亞文化百科｜敘利亞文字的歷史",
+          "url": "https://gedsh.bethmardutho.org/Script-Syriac.html"
+        }
+      ]
+    },
+    {
+      "id": "cuneiform",
+      "name": "蘇美－阿卡德楔形文字",
+      "english": "Sumero-Akkadian Cuneiform",
+      "sample": "𒀭",
+      "type": "語素音節文字",
+      "region": "西亞與北非",
+      "period": "前 4 千紀末見早期泥板；前 3 千紀楔形普及",
+      "direction": "成熟期多由左至右",
+      "languages": "蘇美語、阿卡德語、赫梯語等",
+      "unit": "符號可寫詞或音節，也可不發音，僅標示詞類。",
+      "history": "烏魯克的早期泥板保留許多物資和數量記錄。書吏以蘆葦筆在泥上壓印，逐漸形成楔狀筆畫。阿卡德語使用者接手後，讓既有符號承擔不同語言的詞和音。",
+      "analysis": "這個符號的標準名稱是 AN。在蘇美語文本中，它可寫 an「天」，也能寫 diĝir「神」；放在神名前，還能只提示接下來是神名，不必另念一個音節。",
+      "caution": "楔形首先描述筆畫外觀。烏加里特字母也壓成楔形，記音原理卻與這裡的系統不同。",
+      "related": [
+        "egyptian",
+        "han",
+        "phoenician"
+      ],
+      "sources": [
+        {
+          "label": "Unicode 17 §11.1 Sumero-Akkadian",
+          "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-11/#G26852"
+        },
+        {
+          "label": "賓州大學 Oracc｜AN 的讀法與神名限定符",
+          "url": "https://oracc.museum.upenn.edu/amgg/listofdeities/an/"
+        }
+      ]
+    },
+    {
+      "id": "egyptian",
+      "name": "古埃及聖書體",
+      "english": "Egyptian Hieroglyphs",
+      "sample": "𓂋",
+      "type": "混合書寫",
+      "region": "西亞與北非",
+      "period": "西元前 4 千紀末已有材料",
+      "direction": "可橫寫或直排，橫寫有兩種方向",
+      "languages": "古埃及語的不同歷史階段",
+      "unit": "表詞符、表輔音的音符與不發音的限定符配合。",
+      "history": "古埃及早期文物已可見這套書寫傳統，後來廣泛見於神廟、墓葬和器物。書吏也用更便於速寫的僧侶體；不同書體長期並用，使用場合各有側重。",
+      "analysis": "這個像嘴的符號是字表編號 D21。它可以拿來記輔音 r。若它出現在與嘴毫無關係的詞裡，先試著把它當作語音線索，再用其餘符號檢驗。",
+      "caution": "圖像能辨認，不代表詞義就能逐圖猜出。讀橫行銘文，可先看人物或動物面向哪邊，通常從它們面向的一側起讀。",
+      "related": [
+        "cuneiform",
+        "han",
+        "phoenician"
+      ],
+      "sources": [
+        {
+          "label": "Unicode 17 §11.4 Egyptian Hieroglyphs",
+          "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-11/#G26607"
+        },
+        {
+          "label": "大都會藝術博物館｜聖書體與圖像的關係",
+          "url": "https://resources.metmuseum.org/resources/metpublications/pdf/The_Art_of_Ancient_Egypt_A_Resource_for_Educators.pdf#page=48"
+        },
+        {
+          "label": "倫敦大學學院｜Quirke 論單輔音符號，見 D21",
+          "url": "https://discovery.ucl.ac.uk/id/eprint/10072642/1/BibAlex%20Writing%20of%20the%20Birds%20Quirke%20Accepted.pdf#page=5"
+        }
+      ]
+    },
+    {
+      "id": "brahmi",
+      "name": "婆羅米文字",
+      "english": "Brahmi",
+      "sample": "𑀓 𑀓𑀸",
+      "type": "元音附標文字",
+      "region": "南亞",
+      "period": "西元前 3 世紀已有大量銘文",
+      "direction": "通常左至右",
+      "languages": "多種中古印度雅利安語，後亦用於梵語等",
+      "unit": "輔音基字可帶固有母音；附標改變母音，特定符號可取消母音。",
+      "history": "阿育王的敕令提供年代可考的大批書例。後來不同地區的書寫習慣逐漸分化，成為南亞和東南亞多種文字的歷史基礎。更早的來源仍有不同解釋。",
+      "analysis": "先讀左邊的 ka，再讀右邊的 kā。兩邊都有同一個 k 基字；加在右側的長母音符號把 a 改為 ā，不是在 ka 後面再接一個新音節。",
+      "caution": "阿育王的敕令並非只用一種文字。現存大批材料的年代也不能直接當成這套文字被發明的年份。",
+      "related": [
+        "devanagari",
+        "tamil",
+        "sinhala",
+        "khmer"
+      ],
+      "sources": [
+        {
+          "label": "Unicode 17 §14.1 Brahmi",
+          "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-14/#G39063"
+        },
+        {
+          "label": "Unicode 17 §12.1 Devanagari",
+          "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-12/#G12284"
+        }
+      ]
+    },
+    {
+      "id": "devanagari",
+      "name": "天城文",
+      "english": "Devanagari",
+      "sample": "क कि क्",
+      "type": "元音附標文字",
+      "region": "南亞",
+      "period": "約 8 至 11 世紀逐漸定形",
+      "direction": "左至右",
+      "languages": "印地語、馬拉地語、尼泊爾語、梵語等",
+      "unit": "以輔音為基底，母音附標、消音符和合字共同構成書寫單位。",
+      "history": "北印度的婆羅米系文字在長期抄寫及碑刻中分化，城書體傳統發展出天城文。它能書寫多種語言，各語言如何實現固有母音，並不完全相同。",
+      "analysis": "以梵語式轉寫為例：क 是 ka；कि 是 ki，短 i 的符號看起來在基字左邊，卻讀在 k 之後；क् 下方加了消音符，表示 k 不自帶母音。",
+      "caution": "現代印地語裡，沒有寫消音符的輔音也可能不讀出固有母音。不能逐個基字機械地添上 a。",
+      "related": [
+        "brahmi",
+        "bengali",
+        "tamil"
+      ],
+      "sources": [
+        {
+          "label": "Unicode 17 §12.1 Devanagari",
+          "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-12/#G12284"
+        },
+        {
+          "label": "美國國會圖書館館藏｜印度文字史概述",
+          "url": "https://tile.loc.gov/storage-services/master/gdc/gdcebookspublic/20/20/69/07/78/2020690778/2020690778.pdf#page=147"
+        }
+      ]
+    },
+    {
+      "id": "bengali",
+      "name": "孟加拉－阿薩姆文字",
+      "english": "Bengali–Assamese",
+      "sample": "কি কো",
+      "type": "元音附標文字",
+      "region": "南亞",
+      "period": "11 至 12 世紀已有早期區域書體",
+      "direction": "左至右",
+      "languages": "孟加拉語、阿薩姆語等",
+      "unit": "母音符號可位在基字一側，或分開跨在基字兩側。",
+      "history": "東印度的抄本與碑銘保存了不同時期的區域字形。這個北印度文字傳統與天城文有歷史關聯，後來在孟加拉語與阿薩姆語的使用中又有不同的字母選擇。",
+      "analysis": "兩組的基字都是 ক。কি 讀作 ki，i 的符號在左；কো 讀作 ko，o 的符號分列左右。若從左至右數可見部件，第二組很容易被誤拆成兩個母音。",
+      "caution": "「孟加拉文字」是通行名稱，不代表所有使用者都說孟加拉語。同一音值也可能有不只一種拼法。",
+      "related": [
+        "brahmi",
+        "devanagari",
+        "sinhala"
+      ],
+      "sources": [
+        {
+          "label": "Unicode 17 §12.2 Bengali (Bangla)",
+          "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-12/#G664195"
+        },
+        {
+          "label": "哈佛大學｜Jinah Kim 談東印度中世紀抄本與書體",
+          "url": "https://jkim.scholars.harvard.edu/sites/g/files/omnuum11191/files/jkim/files/j_kim_2009_gb.kim_.offprint.pdf#page=12"
+        }
+      ]
+    },
+    {
+      "id": "tamil",
+      "name": "泰米爾文字",
+      "english": "Tamil",
+      "sample": "க கா க்",
+      "type": "元音附標文字",
+      "region": "南亞",
+      "period": "早期泰米爾－婆羅米見於前 3 世紀；7 世紀已有泰米爾文碑刻",
+      "direction": "左至右",
+      "languages": "泰米爾語，以及部分南印度語言",
+      "unit": "以輔音和母音組合為核心，上點可使輔音不帶母音。",
+      "history": "南印度很早就出現為書寫泰米爾語而調整的婆羅米文字。辨認後世的泰米爾書體，須對照不同年代的碑刻；現代字形與早期刻文之間經歷了長期變化。",
+      "analysis": "按字母轉寫，க 是 ka，கா 是 kā，க் 是 k。比對首尾兩個字形：末項上方的點稱 puḷḷi，功能是取消固有母音。它既不標重音，也不表示聲調。",
+      "caution": "轉寫 k 是為了對齊字母。泰米爾語中同一字母的實際發音會受詞中位置與鄰音影響。",
+      "related": [
+        "brahmi",
+        "sinhala",
+        "devanagari"
+      ],
+      "sources": [
+        {
+          "label": "Unicode 17 §12.6 Tamil",
+          "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-12/#G10162"
+        },
+        {
+          "label": "泰米爾納德邦考古局｜泰米爾文碑刻",
+          "url": "https://www.tnarch.gov.in/epigraphy/inscriptions-tamil-script"
+        }
+      ]
+    },
+    {
+      "id": "sinhala",
+      "name": "僧伽羅文字",
+      "english": "Sinhala",
+      "sample": "ඇ ඈ",
+      "type": "元音附標文字",
+      "region": "南亞",
+      "period": "由早期婆羅米傳統演變；中世紀持續分化",
+      "direction": "左至右",
+      "languages": "僧伽羅語，亦用於巴利語和梵語",
+      "unit": "母音可以獨立成字，也有依附在輔音上的另一套形體。",
+      "history": "斯里蘭卡的僧伽羅文字從婆羅米系書體逐漸發展，與南印度的書體有許多共通之處。獅子岩鏡牆保存了不同世紀訪客刻下的詩句與感想，提供觀察中世紀書寫的材料。",
+      "analysis": "這兩個獨立母音分別表示短的 /æ/ 和長的 /æː/。若前面有 k，就換成附標形式，寫作 කැ 和 කෑ。先找出不變的 ක，再比較右側標記。",
+      "caution": "元音附標文字也能有完整的獨立母音字母；這個類型描述的是母音接在輔音後面時，通常怎麼拼。",
+      "related": [
+        "tamil",
+        "bengali",
+        "brahmi"
+      ],
+      "sources": [
+        {
+          "label": "Unicode 17 §13.2 Sinhala",
+          "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-13/#G26561"
+        },
+        {
+          "label": "斯里蘭卡中央文化基金｜獅子岩鏡牆上的中世紀刻文",
+          "url": "https://ccf.gov.lk/heritage-sites/sigiriya-rock-fortress/"
+        }
+      ]
+    },
+    {
+      "id": "thai",
+      "name": "泰文",
+      "english": "Thai",
+      "sample": "กา ก่า ก้า",
+      "type": "元音附標文字",
+      "region": "東南亞",
+      "period": "13 世紀末見素可泰書寫材料",
+      "direction": "左至右",
+      "languages": "泰語，部分傳統也用於巴利語",
+      "unit": "輔音等級、母音長短、音節結尾和聲調記號共同參與拼讀。",
+      "history": "泰文所屬的婆羅米系文字經東南亞區域傳承而來，與古高棉書寫傳統關係密切。書寫者保留了多組輔音字母，又增設聲調標記以處理泰語的區別。",
+      "analysis": "三組都以中類輔音 ก 和長母音 า 組成開音節。按標準泰語拼讀，กา 是中平調，加 ่ 的 ก่า 是低調，加 ้ 的 ก้า 是降調。這裡用拼讀組合控制變因，不把三組都當成常用詞。",
+      "caution": "把首字母換成低類的 ค，聲調規則就變了。切勿把某個聲調記號背成永遠固定的一條音高曲線。",
+      "related": [
+        "khmer",
+        "lao",
+        "myanmar"
+      ],
+      "sources": [
+        {
+          "label": "Unicode 17 §16.1 Thai",
+          "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-16/#G46485"
+        },
+        {
+          "label": "泰國皇家學會期刊｜聲調與聲調記號",
+          "url": "https://www.orst.go.th/FILEROOM/CABROYINWEB/DRAWER004/GENERAL/DATA0005/00005289.PDF#page=29"
+        },
+        {
+          "label": "UNESCO 世界記憶｜蘭甘亨碑銘申報資料",
+          "url": "https://media.unesco.org/sites/default/files/webform/mow001/thailand_king_ram_khamhaeng_inscription.pdf#page=2"
+        }
+      ]
+    },
+    {
+      "id": "lao",
+      "name": "寮文",
+      "english": "Lao",
+      "sample": "ກາ ເກ",
+      "type": "元音附標文字",
+      "region": "東南亞",
+      "period": "傳統寮文延續至近代；20 世紀曾簡化拼法",
+      "direction": "左至右",
+      "languages": "寮語，另有書寫宗教語言的擴充方案",
+      "unit": "母音符號圍繞輔音定位；現代拼法往往明寫母音，與典型固有母音模式有別。",
+      "history": "寮國手稿庫能看到不同書寫傳統並用：部分世俗文本採用現代寮文的前身 Lao Buhan，宗教抄本則常見 Tham。現代寮文經拼寫調整，許多音節比泰文更直接地交代母音。",
+      "analysis": "兩組都有 ກ，先只比較音段。ກາ 的長 a 寫在輔音右邊，ເກ 的長 e 寫在左邊。後者仍先發 k 再發 e，別把視覺上的第一個符號當成第一個音。",
+      "caution": "這裡按附標結構與歷史傳統歸類。現代寮語的輔音不宜一概分析成自帶 a；例如短 a 有明寫的符號 ະ。",
+      "related": [
+        "thai",
+        "khmer",
+        "brahmi"
+      ],
+      "sources": [
+        {
+          "label": "Unicode 17 §16.2 Lao",
+          "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-16/#G10988"
+        },
+        {
+          "label": "寮國手稿數位圖書館｜手稿所用的語言與文字",
+          "url": "https://digital.crossasia.org/digital-library-of-lao-manuscripts-resources-script/?lang=en"
+        }
+      ]
+    },
+    {
+      "id": "khmer",
+      "name": "高棉文字",
+      "english": "Khmer",
+      "sample": "កូរ គូរ",
+      "type": "元音附標文字",
+      "region": "東南亞",
+      "period": "約 7 世紀前後已有獨特地方書體",
+      "direction": "左至右",
+      "languages": "高棉語及部分柬埔寨少數民族語言",
+      "unit": "輔音分兩個系列，同一個母音附標可因系列不同而改讀。",
+      "history": "早期高棉碑銘與南印度婆羅米系書體相近。後來語音系統改變，部分原來不同的輔音同音了；拼寫仍保留兩套字母，讀者可據此辨認不同母音。",
+      "analysis": "កូរ（攪拌）讀 [koː]，គូរ（畫）讀 [kuː]。兩詞都以 [k] 起首，附標和末字母也相同。改變的是首字母 ក 與 គ 所屬的系列，這恰好改變了母音。",
+      "caution": "這是兩個輔音系列影響母音的例子，不能依照泰語的高、中、低輔音表，替它們指定聲調。",
+      "related": [
+        "thai",
+        "lao",
+        "myanmar"
+      ],
+      "sources": [
+        {
+          "label": "Unicode 17 §16.4 Khmer",
+          "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-16/#G64642"
+        }
+      ]
+    },
+    {
+      "id": "myanmar",
+      "name": "緬甸文字",
+      "english": "Myanmar",
+      "sample": "ကာ ကေ",
+      "type": "元音附標文字",
+      "region": "東南亞",
+      "period": "11 世紀已有相關碑銘",
+      "direction": "左至右",
+      "languages": "緬甸語、孟語、撣語及多種克倫語等",
+      "unit": "輔音為核心，可加介音、母音符號、韻尾或聲調相關標記。",
+      "history": "緬甸文字與南印度傳入的婆羅米系書體及孟文傳統密切相關。隨著書寫語言增多，字母與符號的組合規則也擴充，今日不同社群使用的拼法並不相同。",
+      "analysis": "只比較基字和母音位置：ကာ 是 က 加上右側的長 a 符號；ကေ 則把 e 符號顯示在 က 左邊。兩者在 Unicode 文字序列中都先存基字，再存母音符號。",
+      "caution": "和泰文並排觀察：母音都能出現在輔音左邊，但兩套文字的電腦儲存順序可以不同，不能據此推論發音順序。",
+      "related": [
+        "thai",
+        "khmer",
+        "brahmi"
+      ],
+      "sources": [
+        {
+          "label": "Unicode 17 §16.3 Myanmar",
+          "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-16/#G24999"
+        },
+        {
+          "label": "Unicode 17 §16.1 Thai",
+          "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-16/#G46485"
+        }
+      ]
+    },
+    {
+      "id": "han",
+      "name": "漢字",
+      "english": "Han characters",
+      "sample": "清 情 請",
+      "type": "語素音節文字",
+      "region": "東亞",
+      "period": "晚商已有成熟、成系統的文字材料",
+      "direction": "現代橫寫多左至右；也可直排",
+      "languages": "漢語各語言、日語等；曾廣用於朝鮮半島和越南",
+      "unit": "在漢語中，一字常記一個語素及一個音節，字內部件可提示音或義。",
+      "history": "安陽殷墟出土的晚商甲骨保存了大量卜辭。後來的金文、篆書、隸書和楷書讓我們觀察書寫材料與筆法如何改變字形；不同書體也曾長期共存。",
+      "analysis": "華語中，清 qīng、情 qíng、請 qǐng 都有聲旁「青」。左邊換成水、心、言相關的部件，分別提示清澈、情感、言語行為等意義範圍。比較三個聲調，可見聲旁不是完整的讀音說明。",
+      "caution": "並非所有漢字都是形聲字。現代讀音也不能直接拿來重建造字當時的語音，還要比較古音、韻書與其他字例。",
+      "related": [
+        "kana",
+        "japanese",
+        "bopomofo",
+        "hangul"
+      ],
+      "sources": [
+        {
+          "label": "Unicode 17 §18.1 Han",
+          "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-18/#G29086"
+        },
+        {
+          "label": "中研院史語所｜殷墟甲骨實物",
+          "url": "https://museum.sinica.edu.tw/exhibitions/21/"
+        },
+        {
+          "label": "香港中文大學漢語多功能字庫｜清",
+          "url": "https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=%E6%B8%85"
+        }
+      ]
+    },
+    {
+      "id": "kana",
+      "name": "日文假名",
+      "english": "Hiragana and Katakana",
+      "sample": "きや きゃ",
+      "type": "音節文字",
+      "region": "東亞",
+      "period": "平安時代逐漸成形",
+      "direction": "橫寫左至右；也可直排",
+      "languages": "日語；片假名及擴充符號也用於阿伊努語等",
+      "unit": "多以拍為記音單位；一拍有時由兩個符號拼成。",
+      "history": "日本早期書寫者借用漢字記音。沿著草寫或擷取部分筆畫等不同路徑，逐漸形成平假名與片假名。兩者可以表示相同的讀音，卻在現代文章中有不同慣用場合。",
+      "analysis": "きや 是 ki・ya，兩拍。把第二個字縮小成 きゃ，就成了 kya，一拍。片假名也有相同對比：キヤ 與 キャ。先拍手念一次，再看字數為什麼沒有改變。",
+      "caution": "「音節文字」是概括分類；日語的拍與音節並非一對一。例如 ん 可以單獨占一拍，卻常與前面的音合成一個音節。",
+      "related": [
+        "han",
+        "japanese",
+        "cherokee",
+        "hangul"
+      ],
+      "sources": [
+        {
+          "label": "Unicode 17 §18.4 Hiragana and Katakana",
+          "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-18/#G22462"
+        },
+        {
+          "label": "大都會藝術博物館｜平安時代假名與書法",
+          "url": "https://www.metmuseum.org/exhibitions/listings/2013/brush-writing"
+        }
+      ]
+    },
+    {
+      "id": "hangul",
+      "name": "韓文字母",
+      "english": "Hangul",
+      "sample": "한 글",
+      "type": "全音素文字",
+      "region": "東亞",
+      "period": "1443 年創制，1446 年頒布《訓民正音》",
+      "direction": "現代多左至右，也有直排傳統",
+      "languages": "韓語、濟州語等",
+      "unit": "輔音、母音字母組成音節方塊；部分字母造形與發音特徵有關。",
+      "history": "朝鮮王朝世宗時期創制《訓民正音》，以新的字母組合記錄當地語音。韓文曾和漢字並用，兩者可以同占一格，內部結構卻不同。",
+      "analysis": "把 한글（韓文）拆開：한 是 ㅎ、ㅏ、ㄴ，讀 han；글 是 ㄱ、ㅡ、ㄹ，讀 geul。第一格的母音靠右，第二格的母音在下方；兩格的收音都位於底部。",
+      "caution": "方塊是排版與組字單位，不是必須各自背誦的音節符號。字形能放在同一種方格裡，也不是韓文源於漢字的證據。",
+      "related": [
+        "han",
+        "kana",
+        "devanagari"
+      ],
+      "sources": [
+        {
+          "label": "Unicode 17 §18.6 Hangul",
+          "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-18/#G31028"
+        },
+        {
+          "label": "韓國學中央研究院｜韓文與《訓民正音》",
+          "url": "https://encykorea.aks.ac.kr/Article/E0061508"
+        }
+      ]
+    },
+    {
+      "id": "japanese",
+      "name": "現代日文混合書寫",
+      "english": "Japanese orthography",
+      "sample": "パンを食べる",
+      "type": "混合書寫",
+      "region": "東亞",
+      "period": "漢字與假名的混用可追溯至平安時代，近現代另有規範",
+      "direction": "橫寫左至右；直排由右向左換行",
+      "languages": "現代日語",
+      "unit": "一套正字法調度多種文字，詞義、語音與文法線索各有分工。",
+      "history": "日本書寫史中曾有漢文、假名文與各種混用方式。現代日語承接這些傳統，在漢字、平假名、片假名以外，也常把拉丁字母和數字寫入同一句話。",
+      "analysis": "パンを食べる（pan o taberu，吃麵包）：片假名 パン 寫借詞，平假名 を 是受詞助詞，漢字 食 在這裡讀 ta，後面接送假名 べる。改成 食べた「吃了」，可見詞形變化。",
+      "caution": "這些分工是慣例，不是排他規則。把 食べる 寫成 たべる，改變的是用字方式，未必改變讀音或詞義。",
+      "related": [
+        "kana",
+        "han",
+        "hangul",
+        "latin"
+      ],
+      "sources": [
+        {
+          "label": "Unicode 17 §18.1 Han",
+          "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-18/#G29086"
+        },
+        {
+          "label": "Unicode 17 §18.4 Hiragana and Katakana",
+          "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-18/#G22462"
+        },
+        {
+          "label": "大都會藝術博物館｜日語書寫傳統",
+          "url": "https://www.metmuseum.org/exhibitions/listings/2013/brush-writing"
+        }
+      ]
+    },
+    {
+      "id": "bopomofo",
+      "name": "國語旁注：漢字與注音",
+      "english": "Bopomofo annotation",
+      "sample": "船 ㄔㄨㄢˊ",
+      "type": "混合書寫",
+      "region": "東亞",
+      "period": "1918 年公布注音符號；1935 年公布國字旁注體式",
+      "direction": "可隨正文直排或橫排，臺灣課本常直排於字右",
+      "languages": "臺灣華語；其他語言另有擴充注音方案",
+      "unit": "正文漢字記錄語素，旁注另以聲符、韻符和調號標示音節。",
+      "history": "20 世紀初設計的注音符號用於識字與正音；教育部後來另定旁注的排印規格。臺灣的識字讀本可讓學習者一面辨認漢字，一面查讀音。",
+      "analysis": "讀「船」：ㄔ 是聲母，ㄨ 在這裡作介音，ㄢ 表示 an 這個韻，ˊ 標第二聲，合為 chuán。把正文換成「傳」（傳遞），仍能標同樣的音，詞義卻不同。",
+      "caution": "本條分類的是「正文加旁注」的版面。注音本身是聲韻拼合的標音系統；ㄢ 已含母音與鼻音韻尾，不能硬拆成一個符號只記一個音素。",
+      "related": [
+        "han",
+        "japanese",
+        "latin"
+      ],
+      "sources": [
+        {
+          "label": "Unicode 17 §18.3 Bopomofo",
+          "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-18/#G22467"
+        },
+        {
+          "label": "教育部｜國語注音符號手冊",
+          "url": "https://language.moe.gov.tw/001/Upload/files/SITE_CONTENT/M0001/deploy/html_ch/index.html"
+        }
+      ]
+    },
+    {
+      "id": "ethiopic",
+      "name": "衣索比亞文字",
+      "english": "Ethiopic (Geʽez)",
+      "sample": "ሉ ሊ ላ",
+      "type": "元音附標文字",
+      "region": "非洲",
+      "period": "約 4 世紀已見完整標寫母音的銘文",
+      "direction": "標寫母音的傳統由左至右",
+      "languages": "吉茲語、阿姆哈拉語、提格利尼亞語等",
+      "unit": "同一組輔音藉字形變化標出不同母音，傳統字表按系列和級次排列。",
+      "history": "非洲之角的古文字與南阿拉伯書寫傳統有歷史聯繫。阿克蘇姆時期的銘文見證了從主要寫輔音到系統標寫母音的變化；後來其他語言也採用並調整這套文字。",
+      "analysis": "看 l 這一列的三個相鄰級次：ሉ 是 lu、ሊ 是 li、ላ 是 la。先找出共同的輪廓，再觀察右端和下部如何變化。不同級次的母音不一定能拆成一個可單寫的符號。",
+      "caution": "有些文獻也用「音節表」描述這套字表。這裡重視的是同一輔音系列內可規律分析的形變，不要求電腦將每個字形拆成兩個字符。",
+      "related": [
+        "brahmi",
+        "devanagari",
+        "vai"
+      ],
+      "sources": [
+        {
+          "label": "Unicode 17 §19.1 Ethiopic",
+          "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-19/#G14116"
+        },
+        {
+          "label": "賓州州立大學出版社｜古典衣索比亞語銘文與標音",
+          "url": "https://www.psupress.org/sample_chapter/Tropper_chapter1.pdf#page=2"
+        },
+        {
+          "label": "Unicode 字碼表｜衣索比亞文字",
+          "url": "https://www.unicode.org/charts/PDF/U1200.pdf"
+        }
+      ]
+    },
+    {
+      "id": "vai",
+      "name": "瓦伊音節文字",
+      "english": "Vai",
+      "sample": "ꕃ ꕪ",
+      "type": "音節文字",
+      "region": "非洲",
+      "period": "1830 年代初創制；1962 年刊行標準音節表",
+      "direction": "左至右",
+      "languages": "賴比瑞亞與獅子山的瓦伊語",
+      "unit": "多數符號記錄整個輔音加母音的組合；也有單獨的母音符號。",
+      "history": "在今天的賴比瑞亞一帶，Mọmọlu Duwalu Bukẹlẹ 等人發展出這套音節文字。從早期手寫材料到出版標準音節表，經過一個多世紀的社群使用與整理。",
+      "analysis": "ꕃ 表示 ki，ꕪ 表示 ka。兩個音節開頭都是 k，卻沒有一個必須抽出來逐次拼讀的 k 字母。與恩科文字的 ߞߌ、ߞߊ 對照，觀察單位大小的差別。",
+      "caution": "文字創制者是否曾受其他文字啟發，與能否證明符號是從某個祖形演變而來，是不同的問題。",
+      "related": [
+        "nko",
+        "cherokee",
+        "kana",
+        "ethiopic"
+      ],
+      "sources": [
+        {
+          "label": "Unicode 17 §19.5 Vai",
+          "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-19/#G18604"
+        },
+        {
+          "label": "Unicode 字碼表｜瓦伊音節文字",
+          "url": "https://www.unicode.org/charts/PDF/UA500.pdf"
+        }
+      ]
+    },
+    {
+      "id": "nko",
+      "name": "恩科字母",
+      "english": "N’Ko",
+      "sample": "ߞߊ ߞߌ",
+      "type": "全音素文字",
+      "region": "非洲",
+      "period": "1949 年創制",
+      "direction": "右至左",
+      "languages": "西非曼丁語群，如曼寧卡語、班巴拉語等",
+      "unit": "母音、輔音各有字母，另以附加符號標示聲調、母音長短或鼻化等資訊。",
+      "history": "Solomana Kanté 於 1949 年為曼丁語群設計恩科文字。它採用從右至左的連寫方式，為記錄西非語言的聲調與鼻化發展出專門的附標。",
+      "analysis": "按每組的右至左方向讀：ߞߊ 是 ka，ߞߌ 是 ki。兩組保留同一個輔音字母 ߞ，後面的母音字母分別是 ߊ 和 ߌ。這裡只比音段組合，沒有指定詞義。",
+      "caution": "右至左、可以連寫，都不能推斷它是輔音文字。看母音在拼寫中是否有獨立字母，才看得出和阿拉伯文的結構差異。",
+      "related": [
+        "vai",
+        "arabic",
+        "latin"
+      ],
+      "sources": [
+        {
+          "label": "Unicode 17 §19.4 N’Ko",
+          "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-19/#G18603"
+        },
+        {
+          "label": "Unicode 字碼表｜恩科字母",
+          "url": "https://www.unicode.org/charts/PDF/U07C0.pdf"
+        }
+      ]
+    },
+    {
+      "id": "cherokee",
+      "name": "切羅基音節文字",
+      "english": "Cherokee",
+      "sample": "Ꭶ Ꭸ Ꭹ",
+      "type": "音節文字",
+      "region": "美洲",
+      "period": "約 1815 至 1821 年創制；1827 年印刷字形定稿",
+      "direction": "左至右",
+      "languages": "切羅基語",
+      "unit": "多數符號代表一整個音節，也有單用母音及其他特殊符號。",
+      "history": "Sequoyah 為切羅基語創制音節文字。為便於排印，他與社群成員及印刷工作者調整了部分手寫字形。因此研究手稿與印刷品時，需要區分最初設計和後來的印刷形。",
+      "analysis": "按切羅基民族公布的音節表，Ꭶ、Ꭸ、Ꭹ 可依序轉寫為 ga、ge、gi。換母音就換整個符號。試著在表上再找 go：它和前三個同列，但不必共用一個可拆出的 g。",
+      "caution": "這裡採用音節表的教學轉寫，不是窄式語音標記。字形偶爾像拉丁字母，也不能套用英語讀音。",
+      "related": [
+        "vai",
+        "kana",
+        "hangul"
+      ],
+      "sources": [
+        {
+          "label": "Unicode 17 §20.1 Cherokee",
+          "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-20/#G26612"
+        },
+        {
+          "label": "切羅基民族語言計畫｜Sequoyah 音節表與讀音",
+          "url": "https://language.cherokee.org/media/qhjdljxe/syllabary4.pdf#page=1"
+        },
+        {
+          "label": "Unicode 字碼表｜切羅基字母",
+          "url": "https://www.unicode.org/charts/PDF/U13A0.pdf"
+        }
+      ]
+    }
+  ]
+}
